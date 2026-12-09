@@ -53,20 +53,26 @@ Rules for any coding agent working in this repository. Read this file and `.plan
 ## Secrets and data
 
 - Never read, print, or write real values from `.env*` files. Only `.env.example` is yours to edit.
-- Never hardcode API keys, base URLs, model IDs or prices. They come from env and `models.config.ts`.
+- Never hardcode API keys, base URLs, model IDs or prices. Keys and URLs come from env, model choices from `models.config.ts`, prices from `src/generated/model-catalog.json` (written by `pnpm models:sync`).
 - **Never invent model IDs or prices.** If one is needed and missing, leave a `TODO(human)` and ask.
 - Uploaded logs are real user conversations. Never print log content to the console or to error messages; log IDs and counts only.
 - Everything under `data/` is git-ignored and stays local.
 
 ## External API facts to verify, not assume
 
-RouterPlus details below were read from its public docs in December 2026. Confirm against `https://app.routerplus.com/docs/overview` before coding against them:
+RouterPlus details below were checked against its public docs on 2026-12-09 (`https://app.routerplus.com/docs/overview` and linked pages). Re-check the relevant page before coding against one:
 
 - OpenAI- and Anthropic-compatible; clients switch by changing base URL and key.
 - `POST /v1/route` previews a routing decision.
-- `GET /v1/usage`, `GET /v1/generation` (per-attempt audit), `GET /v1/limits`.
-- `x-tm-attempts` response header reports failover attempts.
+- `GET /v1/usage`, `GET /v1/generation?id=` (per-attempt audit), `GET /v1/limits?model=`.
+- `x-tm-attempts` response header reports failover attempts; `x-tm-dropped-params` names request params that were removed.
+- Every response carries `usage.cost` in USD.
+- Request-level `provider` object: `only`, `ignore`, `order`, `connections`, `require_parameters`.
+- Routing uses the exact model named; routing policies are per API key (`/docs/routing-policies`).
+- Public catalog with prices: `/api/models.json` on the app host, no key needed.
 - No embeddings, speech or batch endpoints were documented.
+
+Full notes: `.plans/01-routerplus-gap-analysis.md`.
 
 The exact base URL is not recorded here. It must come from `GATEWAY_BASE_URL`.
 
@@ -81,6 +87,7 @@ pnpm test
 pnpm db:generate  # drizzle migrations
 pnpm db:migrate
 pnpm demo:seed    # generate the demo log file
+pnpm models:sync  # pull model prices from the RouterPlus catalog
 ```
 
 ## Definition of done for any task
@@ -89,3 +96,21 @@ pnpm demo:seed    # generate the demo log file
 2. Typecheck, lint and tests pass.
 3. Summary printed with changed files and a suggested commit message.
 4. Nothing committed, nothing pushed.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

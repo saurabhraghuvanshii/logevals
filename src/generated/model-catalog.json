@@ -1,0 +1,5363 @@
+{
+  "source": "https://app.routerplus.com/api/models.json",
+  "syncedAt": "2026-12-09T16:29:42.029Z",
+  "models": [
+    {
+      "id": "aleph-alpha/kolibri-1",
+      "display_name": "Kolibri 1",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "pricing_usd_per_million": {
+        "prompt": "0.13",
+        "cached_prompt": "0.078",
+        "completion": "0.51"
+      },
+      "providers": [
+        {
+          "id": "munito",
+          "name": "Munito AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.13",
+            "cached_prompt": "0.078",
+            "completion": "0.51"
+          },
+          "price_effective_from": "2026-11-04T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "amazon/ergo-1.0",
+      "display_name": "Amazon Ergo",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "1",
+        "cached_prompt": "0.03",
+        "completion": "3"
+      },
+      "providers": [
+        {
+          "id": "morphllm",
+          "name": "Morph",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1",
+            "cached_prompt": "0.03",
+            "completion": "3"
+          }
+        },
+        {
+          "id": "boundless-chat",
+          "name": "Boundless",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1",
+            "cached_prompt": "0.03",
+            "completion": "3"
+          },
+          "price_effective_from": "2026-12-02T04:50:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-fable-5",
+      "display_name": "Claude Fable 5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "10",
+        "cached_prompt": "1",
+        "cache_write": "12.5",
+        "completion": "50"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "10",
+            "cached_prompt": "1",
+            "cache_write": "12.5",
+            "completion": "50"
+          },
+          "price_effective_from": "2026-11-30T16:55:01.117Z"
+        },
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "10",
+            "cached_prompt": "1",
+            "cache_write": "12.50",
+            "completion": "50"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "10",
+            "cached_prompt": "1",
+            "completion": "50"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-fable-5-1",
+      "display_name": "Claude Fable 5.1",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "10",
+        "cached_prompt": "0.25",
+        "cache_write": "12.5",
+        "completion": "50"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "10",
+            "cached_prompt": "0.25",
+            "cache_write": "12.5",
+            "completion": "50"
+          },
+          "price_effective_from": "2026-11-30T16:55:01.117Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-fable-5-2",
+      "display_name": "Claude Fable 5.2",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "8",
+        "cached_prompt": "0.2",
+        "cache_write": "10",
+        "completion": "40"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "8",
+            "cached_prompt": "0.2",
+            "cache_write": "10",
+            "completion": "40"
+          },
+          "price_effective_from": "2026-11-30T16:55:01.117Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "display_name": "Claude Haiku 4.5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 200000,
+      "max_output_tokens": 64000,
+      "pricing_usd_per_million": {
+        "prompt": "1",
+        "cached_prompt": "0.1",
+        "cache_write": "1.25",
+        "completion": "5"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1",
+            "cached_prompt": "0.1",
+            "cache_write": "1.25",
+            "completion": "5"
+          },
+          "price_effective_from": "2026-11-30T16:55:01.117Z"
+        },
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1",
+            "cached_prompt": "0.10",
+            "cache_write": "1.25",
+            "completion": "5"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1",
+            "cached_prompt": "0.1",
+            "completion": "5"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "display_name": "Claude Haiku 5.5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "0.1",
+        "cached_prompt": "0.01",
+        "cache_write": "0.125",
+        "completion": "0.5"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.01",
+            "cache_write": "0.125",
+            "completion": "0.5"
+          },
+          "price_effective_from": "2026-11-30T16:55:01.117Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-6",
+      "display_name": "Claude Opus 4.6",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "5",
+        "cached_prompt": "0.5",
+        "completion": "25"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "cached_prompt": "0.5",
+            "completion": "25"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-7",
+      "display_name": "Claude Opus 4.7",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "5",
+        "completion": "25"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "completion": "25"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "cached_prompt": "0.5",
+            "completion": "25"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-8",
+      "display_name": "Claude Opus 4.8",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "5",
+        "completion": "25"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "completion": "25"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "cached_prompt": "0.5",
+            "completion": "25"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5",
+      "display_name": "Claude Opus 5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "5",
+        "cached_prompt": "0.5",
+        "cache_write": "6.25",
+        "completion": "25"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "cached_prompt": "0.5",
+            "cache_write": "6.25",
+            "completion": "25"
+          },
+          "price_effective_from": "2026-11-30T16:55:01.117Z"
+        },
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "cached_prompt": "0.50",
+            "cache_write": "6.25",
+            "completion": "25"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "cached_prompt": "0.5",
+            "completion": "25"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "4",
+        "cached_prompt": "0.2",
+        "cache_write": "5",
+        "completion": "20"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "4",
+            "cached_prompt": "0.2",
+            "cache_write": "5",
+            "completion": "20"
+          },
+          "price_effective_from": "2026-11-30T16:55:01.117Z"
+        },
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "4",
+            "cached_prompt": "0.20",
+            "cache_write": "5",
+            "completion": "20"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "4",
+            "cached_prompt": "0.2",
+            "completion": "20"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "display_name": "Claude Sonnet 4.6",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "3",
+        "completion": "15"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "3",
+            "completion": "15"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "3",
+            "cached_prompt": "0.3",
+            "completion": "15"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5",
+      "display_name": "Claude Sonnet 5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "cached_prompt": "0.2",
+        "cache_write": "2.5",
+        "completion": "10"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.2",
+            "cache_write": "2.5",
+            "completion": "10"
+          },
+          "price_effective_from": "2026-11-30T16:55:01.117Z"
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "display_name": "Claude Sonnet 5.5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "cached_prompt": "0.1",
+        "cache_write": "2.5",
+        "completion": "10"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.1",
+            "cache_write": "2.5",
+            "completion": "10"
+          },
+          "price_effective_from": "2026-11-30T16:55:01.117Z"
+        },
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.10",
+            "cache_write": "2.50",
+            "completion": "10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "codestral-2508",
+      "display_name": "Codestral",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 256000,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.3",
+        "cached_prompt": "0.03",
+        "completion": "0.9"
+      },
+      "providers": [
+        {
+          "id": "mistral-ai",
+          "name": "Mistral AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.03",
+            "completion": "0.9"
+          },
+          "price_effective_from": "2026-10-29T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "deepseek/deepseek-chat-v3.1",
+      "display_name": "DeepSeek V3.1",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 161000,
+      "max_output_tokens": 161000,
+      "pricing_usd_per_million": {
+        "prompt": "0.5",
+        "cached_prompt": "0.2",
+        "completion": "1.5"
+      },
+      "providers": [
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.5",
+            "cached_prompt": "0.2",
+            "completion": "1.5"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "deepseek/deepseek-v3.2",
+      "display_name": "DeepSeek V3.2",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "1",
+        "cached_prompt": "0.1",
+        "completion": "1"
+      },
+      "providers": [
+        {
+          "id": "chutes-chat",
+          "name": "Chutes",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1",
+            "cached_prompt": "0.1",
+            "completion": "1"
+          },
+          "price_effective_from": "2026-12-09T03:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1",
+            "cached_prompt": "0.5",
+            "completion": "1"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "deepseek/deepseek-v4-flash",
+      "display_name": "DeepSeek V4 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 384000,
+      "pricing_usd_per_million": {
+        "prompt": "0.23",
+        "cached_prompt": "0.0028",
+        "completion": "0.62"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.23",
+            "cached_prompt": "0.0028",
+            "completion": "0.62"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.14",
+            "cached_prompt": "0.028",
+            "completion": "0.28"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deepseek/deepseek-v4-flash-0731",
+      "display_name": "DeepSeek V4 Flash 0731",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 384000,
+      "pricing_usd_per_million": {
+        "prompt": "0.06",
+        "cached_prompt": "0.015",
+        "cache_write": "0",
+        "completion": "0.18"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.06",
+            "cached_prompt": "0.015",
+            "cache_write": "0",
+            "completion": "0.18"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.53",
+            "cached_prompt": "0.017",
+            "completion": "1.58"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "sail-research-chat",
+          "name": "Sail Research",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.09",
+            "cached_prompt": "0.02",
+            "completion": "0.18"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.44",
+            "cached_prompt": "0.014",
+            "completion": "1.32"
+          }
+        },
+        {
+          "id": "chutes-chat",
+          "name": "Chutes",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.44",
+            "cached_prompt": "0.044",
+            "completion": "1.32"
+          },
+          "price_effective_from": "2026-12-09T03:15:00.000Z"
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.09",
+            "cached_prompt": "0.018",
+            "cache_write": "0.1125",
+            "completion": "0.18"
+          }
+        },
+        {
+          "id": "munito",
+          "name": "Munito AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.099",
+            "cached_prompt": "0.019",
+            "completion": "0.25"
+          },
+          "price_effective_from": "2026-11-04T23:15:00.000Z"
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.13",
+            "cached_prompt": "0.05",
+            "completion": "0.27"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.44",
+            "cached_prompt": "0.028",
+            "completion": "1.32"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "deepseek/deepseek-v4-flash-vision-exp",
+      "display_name": "DeepSeek V4 Flash Vision Exp",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 1048576,
+      "pricing_usd_per_million": {
+        "prompt": "0.2156",
+        "cached_prompt": "0.00686",
+        "completion": "0.6468"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.2156",
+            "cached_prompt": "0.00686",
+            "completion": "0.6468"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro",
+      "display_name": "DeepSeek V4 Pro",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "1.3",
+        "cached_prompt": "0.1",
+        "completion": "2.6"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.3",
+            "cached_prompt": "0.1",
+            "completion": "2.6"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.6",
+            "cached_prompt": "0.135",
+            "completion": "3.2"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2.1",
+            "cached_prompt": "0.003625",
+            "completion": "4.2"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.74",
+            "cached_prompt": "0.145",
+            "completion": "3.48"
+          }
+        },
+        {
+          "id": "nodus-chat",
+          "name": "Nodus Compute",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.85828",
+            "cached_prompt": "0.207254",
+            "completion": "1.606114"
+          },
+          "price_effective_from": "2026-12-09T16:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "display_name": "DeepSeek V4 Pro 0813",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "1.3",
+        "cached_prompt": "0.1",
+        "completion": "2.6"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.3",
+            "cached_prompt": "0.1",
+            "completion": "2.6"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.32",
+            "cached_prompt": "0.04",
+            "completion": "3.96"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.32",
+            "cached_prompt": "0.044",
+            "completion": "3.96"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.32",
+            "cached_prompt": "0.044",
+            "completion": "3.96"
+          }
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.32",
+            "cached_prompt": "0.132",
+            "cache_write": "1.65",
+            "completion": "3.96"
+          }
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.31",
+            "cached_prompt": "0.044",
+            "completion": "3.96"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "display_name": "DeepSeek V4.1 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "0.12",
+        "cached_prompt": "0.008",
+        "cache_write": "0",
+        "completion": "0.8"
+      },
+      "providers": [
+        {
+          "id": "morphllm",
+          "name": "Morph",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.12",
+            "cached_prompt": "0.008",
+            "cache_write": "0",
+            "completion": "0.8"
+          },
+          "price_effective_from": "2026-11-28T08:15:00.000Z"
+        },
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.14",
+            "cached_prompt": "0.0042",
+            "cache_write": "0",
+            "completion": "0.42"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.006",
+            "cache_write": "0",
+            "completion": "1.2"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.103",
+            "cached_prompt": "0.007",
+            "completion": "0.6"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.006",
+            "completion": "1.2"
+          }
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.003",
+            "cache_write": "0.1875",
+            "completion": "0.6"
+          }
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.13",
+            "cached_prompt": "0.002",
+            "completion": "0.59"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "nodus-chat",
+          "name": "Nodus Compute",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.466322",
+            "cached_prompt": "0.009327",
+            "completion": "1.865285"
+          },
+          "price_effective_from": "2026-12-09T16:15:00.000Z"
+        },
+        {
+          "id": "wafer",
+          "name": "Wafer",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.19",
+            "cached_prompt": "0.012",
+            "completion": "0.65"
+          },
+          "price_effective_from": "2026-11-04T02:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "display_name": "DeepSeek V4.1 Flash 1017",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "0.3",
+        "cached_prompt": "0.006",
+        "completion": "1.2"
+      },
+      "providers": [
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.006",
+            "completion": "1.2"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "runinfra-chat",
+          "name": "RunInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.01",
+            "completion": "0.6"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        },
+        {
+          "id": "sail-research-chat",
+          "name": "Sail Research",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.09",
+            "cached_prompt": "0.006",
+            "completion": "0.3"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.003",
+            "cache_write": "0.1875",
+            "completion": "0.6"
+          }
+        },
+        {
+          "id": "munito",
+          "name": "Munito AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.27",
+            "cached_prompt": "0.0054",
+            "completion": "1"
+          },
+          "price_effective_from": "2026-11-04T23:15:00.000Z"
+        },
+        {
+          "id": "50x-chat",
+          "name": "50X",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.076",
+            "cached_prompt": "0.0015",
+            "completion": "0.285"
+          },
+          "price_effective_from": "2026-12-09T10:05:00.000Z"
+        },
+        {
+          "id": "alphash-chat",
+          "name": "Alpha.sh",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.003",
+            "completion": "0.6"
+          }
+        },
+        {
+          "id": "bitdeer-chat",
+          "name": "Bitdeer AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.144",
+            "cached_prompt": "0.0029",
+            "completion": "0.576"
+          }
+        },
+        {
+          "id": "boundless-chat",
+          "name": "Boundless",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.24",
+            "cached_prompt": "0.0048",
+            "completion": "0.96"
+          },
+          "price_effective_from": "2026-12-02T04:50:00.000Z"
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.006",
+            "completion": "1.2"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "particle",
+          "name": "Particle AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.2125",
+            "cached_prompt": "0.0255",
+            "completion": "0.85"
+          },
+          "price_effective_from": "2026-10-29T18:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.006",
+            "completion": "1.2"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        },
+        {
+          "id": "sarvam-chat",
+          "name": "Sarvam AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.151354",
+            "cached_prompt": "0.002703",
+            "completion": "0.594604"
+          },
+          "price_effective_from": "2026-12-09T15:15:00.000Z"
+        },
+        {
+          "id": "wafer",
+          "name": "Wafer",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.13",
+            "cached_prompt": "0.008",
+            "completion": "0.5"
+          },
+          "price_effective_from": "2026-11-04T02:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "display_name": "Gemini 2.5 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "0.30",
+        "completion": "2.50"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.30",
+            "completion": "2.50"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.03",
+            "completion": "2.5"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-2.5-flash-lite",
+      "display_name": "Gemini 2.5 Flash Lite",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "0.1",
+        "cached_prompt": "0.01",
+        "completion": "0.4"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.01",
+            "completion": "0.4"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "display_name": "Gemini 2.5 Pro",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "1.25",
+        "completion": "10"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.25",
+            "completion": "10"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.25",
+            "cached_prompt": "0.125",
+            "completion": "10"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-3-flash-preview",
+      "display_name": "Gemini 3 Flash Preview",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "0.5",
+        "cached_prompt": "0.05",
+        "completion": "3"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.5",
+            "cached_prompt": "0.05",
+            "completion": "3"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-3.1-flash-lite",
+      "display_name": "Gemini 3.1 Flash-Lite",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "0.25",
+        "completion": "1.50"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.25",
+            "completion": "1.50"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.25",
+            "cached_prompt": "0.025",
+            "completion": "1.5"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-3.1-pro",
+      "display_name": "Gemini 3.1 Pro",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "completion": "12"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "completion": "12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-3.1-pro-preview",
+      "display_name": "Gemini 3.1 Pro Preview",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "cached_prompt": "0.2",
+        "completion": "12"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.2",
+            "completion": "12"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-3.5-flash",
+      "display_name": "Gemini 3.5 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "1.50",
+        "completion": "9"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.50",
+            "completion": "9"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.5",
+            "cached_prompt": "0.15",
+            "completion": "9"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-3.5-flash-lite",
+      "display_name": "Gemini 3.5 Flash Lite",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "0.3",
+        "cached_prompt": "0.03",
+        "completion": "2.5"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.03",
+            "completion": "2.5"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-3.6-flash",
+      "display_name": "Gemini 3.6 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "1.5",
+        "cached_prompt": "0.15",
+        "completion": "7.5"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.5",
+            "cached_prompt": "0.15",
+            "completion": "7.5"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-3.7-flash",
+      "display_name": "Gemini 3.7 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "0.75",
+        "completion": "3.75"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-labs",
+          "name": "DeepInfra",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.75",
+            "completion": "3.75"
+          }
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.5",
+            "cached_prompt": "0.15",
+            "completion": "7.5"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemma-3-4b-it",
+      "display_name": "Gemma 3 4B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 8192,
+      "pricing_usd_per_million": {
+        "prompt": "0.05",
+        "completion": "0.1"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.05",
+            "completion": "0.1"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemma-4-12b-it",
+      "display_name": "Gemma 4 12B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 16384,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "0.3",
+        "cached_prompt": "0.15",
+        "completion": "2"
+      },
+      "providers": [
+        {
+          "id": "sail-research-chat",
+          "name": "Sail Research",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.15",
+            "completion": "2"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemma-4-26b-a4b-it",
+      "display_name": "Gemma 4 26B A4B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.1",
+        "cached_prompt": "0.05",
+        "completion": "0.3"
+      },
+      "providers": [
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.05",
+            "completion": "0.3"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "display_name": "Gemma 4 31B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.2",
+        "completion": "0.4"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.2",
+            "completion": "0.4"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "sail-research-chat",
+          "name": "Sail Research",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.4",
+            "cached_prompt": "0.2",
+            "completion": "0.6"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.12",
+            "cached_prompt": "0.12",
+            "cache_write": "0.15",
+            "completion": "0.35"
+          }
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.1",
+            "completion": "0.34"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "sarvam-chat",
+          "name": "Sarvam AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.378385",
+            "cached_prompt": "0.10811",
+            "completion": "0.972988"
+          },
+          "price_effective_from": "2026-12-09T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "google/gemma-4-31b-it-nvfp4",
+      "display_name": "Gemma 4 31B NVFP4",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.14",
+        "cached_prompt": "0.07",
+        "completion": "0.4"
+      },
+      "providers": [
+        {
+          "id": "sail-research-chat",
+          "name": "Sail Research",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.14",
+            "cached_prompt": "0.07",
+            "completion": "0.4"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        },
+        {
+          "id": "chutes-chat",
+          "name": "Chutes",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.12",
+            "cached_prompt": "0.0708",
+            "completion": "0.37"
+          },
+          "price_effective_from": "2026-12-09T03:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-4.1",
+      "display_name": "GPT-4.1",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1047576,
+      "max_output_tokens": 32768,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "cached_prompt": "0.5",
+        "completion": "8"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.5",
+            "completion": "8"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-4.1-mini",
+      "display_name": "GPT-4.1 mini",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1047576,
+      "max_output_tokens": 32768,
+      "pricing_usd_per_million": {
+        "prompt": "0.4",
+        "cached_prompt": "0.1",
+        "completion": "1.6"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.4",
+            "cached_prompt": "0.1",
+            "completion": "1.6"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.4",
+            "cached_prompt": "0.1",
+            "completion": "1.6"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-4.1-nano",
+      "display_name": "GPT-4.1 nano",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1047576,
+      "max_output_tokens": 32768,
+      "pricing_usd_per_million": {
+        "prompt": "0.1",
+        "cached_prompt": "0.025",
+        "completion": "0.4"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.025",
+            "completion": "0.4"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-4o",
+      "display_name": "GPT-4o",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 128000,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "2.5",
+        "cached_prompt": "1.25",
+        "completion": "10"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2.5",
+            "cached_prompt": "1.25",
+            "completion": "10"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2.5",
+            "cached_prompt": "1.25",
+            "completion": "10"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-4o-mini",
+      "display_name": "GPT-4o mini",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 128000,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "0.15",
+        "cached_prompt": "0.075",
+        "completion": "0.6"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.075",
+            "completion": "0.6"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.075",
+            "completion": "0.6"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-5-mini",
+      "display_name": "GPT-5 mini",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 400000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "0.25",
+        "cached_prompt": "0.025",
+        "completion": "2"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.25",
+            "cached_prompt": "0.025",
+            "completion": "2"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-5-nano",
+      "display_name": "GPT-5 nano",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 400000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "0.05",
+        "cached_prompt": "0.005",
+        "completion": "0.4"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.05",
+            "cached_prompt": "0.005",
+            "completion": "0.4"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.4",
+      "display_name": "GPT-5.4",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "2.5",
+        "cached_prompt": "0.25",
+        "completion": "15"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2.5",
+            "cached_prompt": "0.25",
+            "completion": "15"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.5",
+      "display_name": "GPT-5.5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "5",
+        "cached_prompt": "0.5",
+        "completion": "30"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "cached_prompt": "0.5",
+            "completion": "30"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "display_name": "GPT-5.6 Luna",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "0.2",
+        "cached_prompt": "0.02",
+        "cache_write": "0.25",
+        "completion": "1.2"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.2",
+            "cached_prompt": "0.02",
+            "cache_write": "0.25",
+            "completion": "1.2"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.2",
+            "cached_prompt": "0.02",
+            "completion": "1.2"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "display_name": "GPT-5.6 Sol",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "5",
+        "cached_prompt": "0.5",
+        "cache_write": "6.25",
+        "completion": "30"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "cached_prompt": "0.5",
+            "cache_write": "6.25",
+            "completion": "30"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "cached_prompt": "0.5",
+            "completion": "30"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "display_name": "GPT-5.6 Terra",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "cached_prompt": "0.2",
+        "cache_write": "2.5",
+        "completion": "12"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.2",
+            "cache_write": "2.5",
+            "completion": "12"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.2",
+            "completion": "12"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-astra",
+      "display_name": "GPT-6 Astra",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "10",
+        "cached_prompt": "1",
+        "cache_write": "12.5",
+        "completion": "50"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "10",
+            "cached_prompt": "1",
+            "cache_write": "12.5",
+            "completion": "50"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "10",
+            "cached_prompt": "1",
+            "completion": "50"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-luna",
+      "display_name": "GPT-6 Luna",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "0.1",
+        "cached_prompt": "0.01",
+        "cache_write": "0.125",
+        "completion": "0.5"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.01",
+            "cache_write": "0.125",
+            "completion": "0.5"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.01",
+            "completion": "0.5"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-sol",
+      "display_name": "GPT-6 Sol",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "cached_prompt": "0.2",
+        "cache_write": "2.5",
+        "completion": "10"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.2",
+            "cache_write": "2.5",
+            "completion": "10"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "display_name": "GPT-6.1 Sol",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "cached_prompt": "0.1",
+        "cache_write": "2.5",
+        "completion": "10"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.1",
+            "cache_write": "2.5",
+            "completion": "10"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "display_name": "GPT-6.2 Astra",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "8",
+        "cached_prompt": "0.4",
+        "cache_write": "10",
+        "completion": "40"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "8",
+            "cached_prompt": "0.4",
+            "cache_write": "10",
+            "completion": "40"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1050000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "cached_prompt": "0.1",
+        "cache_write": "2.5",
+        "completion": "10"
+      },
+      "providers": [
+        {
+          "id": "openai",
+          "name": "OpenAI (direct API)",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.1",
+            "cache_write": "2.5",
+            "completion": "10"
+          },
+          "price_effective_from": "2026-12-01T11:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ibm-granite/granite-4.2-8b",
+      "display_name": "Granite 4.2 8B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.06",
+        "cached_prompt": "0.015",
+        "completion": "0.15"
+      },
+      "providers": [
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.06",
+            "cached_prompt": "0.015",
+            "completion": "0.15"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "inclusionai/ling-3.0-flash",
+      "display_name": "Ling 3.0 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.06",
+        "cached_prompt": "0.012",
+        "completion": "0.18"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.06",
+            "cached_prompt": "0.012",
+            "completion": "0.18"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.06",
+            "cached_prompt": "0.012",
+            "completion": "0.18"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "inclusionai/ling-3.0-flash-vl",
+      "display_name": "Ling 3.0 Flash VL",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.06",
+        "cached_prompt": "0.012",
+        "completion": "0.18"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.06",
+            "cached_prompt": "0.012",
+            "completion": "0.18"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "inclusionai/ling-3.1-flash",
+      "display_name": "Ling 3.1 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.3",
+        "cached_prompt": "0.06",
+        "completion": "0.9"
+      },
+      "providers": [
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.06",
+            "completion": "0.9"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "inference-net/schematron-v2-small",
+      "display_name": "Schematron V2 Small",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 128000,
+      "max_output_tokens": 4096,
+      "pricing_usd_per_million": {
+        "prompt": "0.05",
+        "cached_prompt": "0.05",
+        "completion": "0.23"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.05",
+            "cached_prompt": "0.05",
+            "completion": "0.23"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "inference-net/schematron-v2-turbo",
+      "display_name": "Schematron V2 Turbo",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 128000,
+      "max_output_tokens": 8192,
+      "pricing_usd_per_million": {
+        "prompt": "0.03",
+        "cached_prompt": "0.03",
+        "completion": "0.15"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.03",
+            "cached_prompt": "0.03",
+            "completion": "0.15"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "meta-llama/llama-3.1-8b-instruct",
+      "display_name": "Llama 3.1 8B Instruct",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.22",
+        "cached_prompt": "0.22",
+        "completion": "0.22"
+      },
+      "providers": [
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.22",
+            "cached_prompt": "0.22",
+            "completion": "0.22"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "meta-llama/llama-3.2-1b-instruct",
+      "display_name": "Llama 3.2 1B Instruct",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 60000,
+      "max_output_tokens": 60000,
+      "pricing_usd_per_million": {
+        "prompt": "0.027",
+        "completion": "0.201"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.027",
+            "completion": "0.201"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "meta-llama/llama-3.2-3b-instruct",
+      "display_name": "Llama 3.2 3B Instruct",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.05",
+        "completion": "0.33"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.05",
+            "completion": "0.33"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "meta-llama/llama-3.3-70b-instruct",
+      "display_name": "Llama 3.3 70B Instruct",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "0.13",
+        "completion": "0.4"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.13",
+            "completion": "0.4"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.71",
+            "cached_prompt": "0.71",
+            "completion": "0.71"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "completion": "2"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "meta/muse-glimmer-30b",
+      "display_name": "Muse Glimmer 30B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.3",
+        "cached_prompt": "0.04",
+        "completion": "1.2"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.04",
+            "completion": "1.2"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.11",
+            "cached_prompt": "0.0132",
+            "cache_write": "0.1375",
+            "completion": "0.32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "meta/muse-spark-open",
+      "display_name": "Muse Spark Open",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 1048576,
+      "pricing_usd_per_million": {
+        "prompt": "1.25",
+        "cached_prompt": "0.15",
+        "completion": "4.25"
+      },
+      "providers": [
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.25",
+            "cached_prompt": "0.15",
+            "completion": "4.25"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.25",
+            "cached_prompt": "0.15",
+            "cache_write": "1.25",
+            "completion": "4.25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "minimax/minimax-m3",
+      "display_name": "MiniMax M3",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 524288,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.28",
+        "cached_prompt": "0.056",
+        "completion": "1.1"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.28",
+            "cached_prompt": "0.056",
+            "completion": "1.1"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.06",
+            "completion": "1.2"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.6",
+            "cached_prompt": "0.12",
+            "completion": "2.4"
+          }
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.23",
+            "cached_prompt": "0.05",
+            "completion": "0.96"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "minimax/minimax-m3.1-flash",
+      "display_name": "MiniMax M3.1 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 512000,
+      "pricing_usd_per_million": {
+        "prompt": "0.15",
+        "cached_prompt": "0.015",
+        "completion": "0.6"
+      },
+      "providers": [
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.015",
+            "completion": "0.6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ministral-14b-2512",
+      "display_name": "Ministral 3 14B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.2",
+        "cached_prompt": "0.02",
+        "completion": "0.2"
+      },
+      "providers": [
+        {
+          "id": "mistral-ai",
+          "name": "Mistral AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.2",
+            "cached_prompt": "0.02",
+            "completion": "0.2"
+          },
+          "price_effective_from": "2026-10-29T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ministral-3b-2512",
+      "display_name": "Ministral 3 3B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.1",
+        "cached_prompt": "0.01",
+        "completion": "0.1"
+      },
+      "providers": [
+        {
+          "id": "mistral-ai",
+          "name": "Mistral AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.01",
+            "completion": "0.1"
+          },
+          "price_effective_from": "2026-10-29T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ministral-8b-2512",
+      "display_name": "Ministral 3 8B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.15",
+        "cached_prompt": "0.015",
+        "completion": "0.15"
+      },
+      "providers": [
+        {
+          "id": "mistral-ai",
+          "name": "Mistral AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.015",
+            "completion": "0.15"
+          },
+          "price_effective_from": "2026-10-29T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "mistral-large-2512",
+      "display_name": "Mistral Large 3",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.5",
+        "cached_prompt": "0.05",
+        "completion": "1.5"
+      },
+      "providers": [
+        {
+          "id": "mistral-ai",
+          "name": "Mistral AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.5",
+            "cached_prompt": "0.05",
+            "completion": "1.5"
+          },
+          "price_effective_from": "2026-10-29T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "mistral-large-4",
+      "display_name": "Mistral Large 4",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.7",
+        "cached_prompt": "0.07",
+        "completion": "2.1"
+      },
+      "providers": [
+        {
+          "id": "mistral-ai",
+          "name": "Mistral AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.7",
+            "cached_prompt": "0.07",
+            "completion": "2.1"
+          },
+          "price_effective_from": "2026-10-29T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "mistral-medium-2604",
+      "display_name": "Mistral Medium 3.5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "1.5",
+        "cached_prompt": "0.15",
+        "completion": "7.5"
+      },
+      "providers": [
+        {
+          "id": "mistral-ai",
+          "name": "Mistral AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.5",
+            "cached_prompt": "0.15",
+            "completion": "7.5"
+          },
+          "price_effective_from": "2026-10-29T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "mistral-small-2603",
+      "display_name": "Mistral Small 4",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.15",
+        "cached_prompt": "0.015",
+        "completion": "0.6"
+      },
+      "providers": [
+        {
+          "id": "mistral-ai",
+          "name": "Mistral AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.015",
+            "completion": "0.6"
+          },
+          "price_effective_from": "2026-10-29T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "moonshotai/kimi-k2.5",
+      "display_name": "Kimi K2.5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.8",
+        "cached_prompt": "0.13",
+        "completion": "3.95"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.8",
+            "cached_prompt": "0.13",
+            "completion": "3.95"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "moonshotai/kimi-k2.6",
+      "display_name": "Kimi K2.6",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "1.25",
+        "cached_prompt": "0.21",
+        "completion": "5.3"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.25",
+            "cached_prompt": "0.21",
+            "completion": "5.3"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.95",
+            "cached_prompt": "0.16",
+            "completion": "4"
+          }
+        },
+        {
+          "id": "chutes-chat",
+          "name": "Chutes",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.54",
+            "cached_prompt": "0.054",
+            "completion": "2.28"
+          },
+          "price_effective_from": "2026-12-09T03:15:00.000Z"
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.65",
+            "cached_prompt": "0.15",
+            "completion": "3.41"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.09",
+            "cached_prompt": "0.37",
+            "completion": "4.6"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "moonshotai/kimi-k2.7-code",
+      "display_name": "Kimi K2.7 Code",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.6",
+        "cached_prompt": "0.12",
+        "completion": "3"
+      },
+      "providers": [
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.6",
+            "cached_prompt": "0.12",
+            "completion": "3"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "moonshotai/kimi-k3",
+      "display_name": "Kimi K3",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "2.5",
+        "cached_prompt": "0.29",
+        "cache_write": "0",
+        "completion": "14"
+      },
+      "providers": [
+        {
+          "id": "morphllm",
+          "name": "Morph",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2.5",
+            "cached_prompt": "0.29",
+            "cache_write": "0",
+            "completion": "14"
+          },
+          "price_effective_from": "2026-11-28T08:15:00.000Z"
+        },
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2.85",
+            "cached_prompt": "0.285",
+            "cache_write": "0",
+            "completion": "14.25"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "3",
+            "cached_prompt": "0.3",
+            "cache_write": "0",
+            "completion": "15"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "3",
+            "cached_prompt": "0.3",
+            "cache_write": "3",
+            "completion": "15"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.07",
+            "cached_prompt": "0.107",
+            "completion": "15"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "chutes-chat",
+          "name": "Chutes",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.85",
+            "cached_prompt": "0.140045",
+            "completion": "9.5"
+          },
+          "price_effective_from": "2026-12-09T03:15:00.000Z"
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "3",
+            "cached_prompt": "0.3",
+            "cache_write": "3.75",
+            "completion": "15"
+          }
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "3",
+            "cached_prompt": "0.3",
+            "completion": "15"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        },
+        {
+          "id": "wafer",
+          "name": "Wafer",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.6",
+            "cached_prompt": "0.2",
+            "completion": "15"
+          },
+          "price_effective_from": "2026-11-04T02:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "moonshotai/kimi-k3-fast",
+      "display_name": "Kimi K3 Fast",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 1048576,
+      "pricing_usd_per_million": {
+        "prompt": "1.87",
+        "cached_prompt": "0.187",
+        "completion": "18"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.87",
+            "cached_prompt": "0.187",
+            "completion": "18"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "2.5",
+        "cached_prompt": "0.29",
+        "completion": "14"
+      },
+      "providers": [
+        {
+          "id": "morphllm",
+          "name": "Morph",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2.5",
+            "cached_prompt": "0.29",
+            "completion": "14"
+          },
+          "price_effective_from": "2026-11-28T08:15:00.000Z"
+        },
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.2",
+            "completion": "10"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.2",
+            "cache_write": "2",
+            "completion": "10"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.8",
+            "cached_prompt": "0.198",
+            "completion": "9"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.2",
+            "cache_write": "2",
+            "completion": "10"
+          }
+        },
+        {
+          "id": "boundless-chat",
+          "name": "Boundless",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.7",
+            "cached_prompt": "0.2",
+            "completion": "8.5"
+          },
+          "price_effective_from": "2026-12-02T04:50:00.000Z"
+        },
+        {
+          "id": "wafer",
+          "name": "Wafer",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.2",
+            "completion": "10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro-highspeed",
+      "display_name": "Kimi K3.1 Pro Highspeed",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "4",
+        "cached_prompt": "0.2",
+        "cache_write": "4",
+        "completion": "20"
+      },
+      "providers": [
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "4",
+            "cached_prompt": "0.2",
+            "cache_write": "4",
+            "completion": "20"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "morph/kimi-k3-fast",
+      "display_name": "Kimi K3 Fast",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "6",
+        "cached_prompt": "0.6",
+        "cache_write": "0",
+        "completion": "22.5"
+      },
+      "providers": [
+        {
+          "id": "morphllm",
+          "name": "Morph",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "6",
+            "cached_prompt": "0.6",
+            "cache_write": "0",
+            "completion": "22.5"
+          },
+          "price_effective_from": "2026-11-28T08:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "morph/morph-v3-fast",
+      "display_name": "Morph v3 Fast Apply",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.8",
+        "completion": "1.2"
+      },
+      "providers": [
+        {
+          "id": "morphllm",
+          "name": "Morph",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.8",
+            "completion": "1.2"
+          },
+          "price_effective_from": "2026-11-28T08:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "morph/morph-v3-large",
+      "display_name": "Morph v3 Large Apply",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.9",
+        "completion": "1.9"
+      },
+      "providers": [
+        {
+          "id": "morphllm",
+          "name": "Morph",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.9",
+            "completion": "1.9"
+          },
+          "price_effective_from": "2026-11-28T08:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3-super-120b-a12b",
+      "display_name": "Nemotron 3 Super",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.102",
+        "completion": "0.48"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.102",
+            "completion": "0.48"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "display_name": "Nemotron 3 Ultra",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 1048576,
+      "pricing_usd_per_million": {
+        "prompt": "1",
+        "cached_prompt": "0.12",
+        "completion": "3"
+      },
+      "providers": [
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1",
+            "cached_prompt": "0.12",
+            "completion": "3"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.5",
+            "cached_prompt": "0.125",
+            "cache_write": "0.625",
+            "completion": "2.2"
+          }
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.5",
+            "cached_prompt": "0.1",
+            "completion": "2.15"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning",
+      "display_name": "Nemotron 3.5 Lightning",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 1048576,
+      "pricing_usd_per_million": {
+        "prompt": "0.06",
+        "cached_prompt": "0.03",
+        "completion": "0.24"
+      },
+      "providers": [
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.06",
+            "cached_prompt": "0.03",
+            "completion": "0.24"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "runinfra-chat",
+          "name": "RunInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.07",
+            "cached_prompt": "0.02",
+            "completion": "0.2"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.07",
+            "cached_prompt": "0.04",
+            "completion": "0.2"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl",
+      "display_name": "Nemotron 3.5 Super VL",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.15",
+        "cached_prompt": "0.02",
+        "completion": "0.5"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.02",
+            "completion": "0.5"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "bitdeer-chat",
+          "name": "Bitdeer AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.08",
+            "completion": "0.4"
+          }
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.02",
+            "completion": "0.47"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "display_name": "gpt-oss-120b",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.037",
+        "cached_prompt": "0.0185",
+        "completion": "0.17"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.037",
+            "cached_prompt": "0.0185",
+            "completion": "0.17"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.03",
+            "cached_prompt": "0.03",
+            "completion": "0.17"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "nodus-chat",
+          "name": "Nodus Compute",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.155441",
+            "cached_prompt": "0.155441",
+            "completion": "0.777203"
+          },
+          "price_effective_from": "2026-12-09T16:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "completion": "0.6"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "display_name": "gpt-oss-20b",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.03",
+        "cached_prompt": "0.015",
+        "completion": "0.14"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.03",
+            "cached_prompt": "0.015",
+            "completion": "0.14"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.03",
+            "cached_prompt": "0.03",
+            "completion": "0.13"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ornith-ai/ornith-1.5-35b-a3b",
+      "display_name": "Ornith 1.5 35B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 32768,
+      "pricing_usd_per_million": {
+        "prompt": "0.1",
+        "cached_prompt": "0.01",
+        "completion": "0.4"
+      },
+      "providers": [
+        {
+          "id": "runinfra-chat",
+          "name": "RunInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.01",
+            "completion": "0.4"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "paper-instruments/ultramarine-1-flash",
+      "display_name": "Ultramarine 1 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "0.15",
+        "cached_prompt": "0.03",
+        "completion": "0.5"
+      },
+      "providers": [
+        {
+          "id": "paper-instruments",
+          "name": "Paper Instruments",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.03",
+            "completion": "0.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "particle-ai/particle-1",
+      "display_name": "Particle-1",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.2125",
+        "cached_prompt": "0.0255",
+        "completion": "0.85"
+      },
+      "providers": [
+        {
+          "id": "particle",
+          "name": "Particle AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.2125",
+            "cached_prompt": "0.0255",
+            "completion": "0.85"
+          },
+          "price_effective_from": "2026-10-29T18:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3-14b",
+      "display_name": "Qwen3 14B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 131072,
+      "max_output_tokens": 8192,
+      "pricing_usd_per_million": {
+        "prompt": "0.2275",
+        "completion": "0.91"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.2275",
+            "completion": "0.91"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3-30b-a3b",
+      "display_name": "Qwen3 30B A3B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 40960,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "0.12",
+        "completion": "0.5"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.12",
+            "completion": "0.5"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3-vl-235b-a22b-instruct",
+      "display_name": "Qwen3 VL 235B A22B Instruct",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "0.21",
+        "cached_prompt": "0.1155",
+        "cache_write": "0.2625",
+        "completion": "1.9"
+      },
+      "providers": [
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.21",
+            "cached_prompt": "0.1155",
+            "cache_write": "0.2625",
+            "completion": "1.9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3.5-35b-a3b-dottxt",
+      "display_name": "Qwen3.5 35B A3B dottxt",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.35",
+        "cached_prompt": "0.19999",
+        "cache_write": "0.4375",
+        "completion": "1.2"
+      },
+      "providers": [
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.35",
+            "cached_prompt": "0.19999",
+            "cache_write": "0.4375",
+            "completion": "1.2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3.5-397b-a17b",
+      "display_name": "Qwen3.5 397B A17B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 65536,
+      "pricing_usd_per_million": {
+        "prompt": "0.6",
+        "cached_prompt": "0.12",
+        "completion": "3.6"
+      },
+      "providers": [
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.6",
+            "cached_prompt": "0.12",
+            "completion": "3.6"
+          }
+        },
+        {
+          "id": "chutes-chat",
+          "name": "Chutes",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.45",
+            "cached_prompt": "0.045",
+            "completion": "3"
+          },
+          "price_effective_from": "2026-12-09T03:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3.6-27b",
+      "display_name": "Qwen3.6 27B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.32",
+        "completion": "3.2"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.32",
+            "completion": "3.2"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.6",
+            "completion": "3.6"
+          }
+        },
+        {
+          "id": "chutes-chat",
+          "name": "Chutes",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.249",
+            "cached_prompt": "0.09462",
+            "completion": "2.43"
+          },
+          "price_effective_from": "2026-12-09T03:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.32",
+            "cached_prompt": "0.03",
+            "completion": "3.25"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3.6-35b-a3b",
+      "display_name": "Qwen3.6 35B A3B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.1",
+        "cached_prompt": "0.1",
+        "completion": "0.95"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.1",
+            "completion": "0.95"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.375",
+            "completion": "2.25"
+          }
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.14",
+            "cached_prompt": "0.14",
+            "cache_write": "0.175",
+            "completion": "1"
+          }
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.035",
+            "completion": "0.89"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3.7-plus",
+      "display_name": "Qwen3.7 Plus",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "0.4",
+        "cached_prompt": "0.08",
+        "completion": "1.6"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.4",
+            "cached_prompt": "0.08",
+            "completion": "1.6"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3.8-27b",
+      "display_name": "Qwen3.8 27B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.45",
+        "cached_prompt": "0.1",
+        "completion": "3"
+      },
+      "providers": [
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.45",
+            "cached_prompt": "0.1",
+            "completion": "3"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "runinfra-chat",
+          "name": "RunInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.04",
+            "completion": "1.5"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.5",
+            "cached_prompt": "0.1",
+            "cache_write": "0.625",
+            "completion": "3"
+          }
+        },
+        {
+          "id": "chutes-chat",
+          "name": "Chutes",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.034",
+            "cached_prompt": "0.01632",
+            "completion": "1.25"
+          },
+          "price_effective_from": "2026-12-09T03:15:00.000Z"
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.45",
+            "cached_prompt": "0.045",
+            "cache_write": "0.5625",
+            "completion": "3"
+          }
+        },
+        {
+          "id": "munito",
+          "name": "Munito AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.18",
+            "cached_prompt": "0.05",
+            "completion": "2.4"
+          },
+          "price_effective_from": "2026-11-04T23:15:00.000Z"
+        },
+        {
+          "id": "bitdeer-chat",
+          "name": "Bitdeer AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.4",
+            "cached_prompt": "0.08",
+            "completion": "2.4"
+          }
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.4",
+            "cached_prompt": "0.15",
+            "completion": "3"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "nodus-chat",
+          "name": "Nodus Compute",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.466322",
+            "cached_prompt": "0.051814",
+            "completion": "3.316063"
+          },
+          "price_effective_from": "2026-12-09T16:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.2",
+            "cached_prompt": "0.05",
+            "completion": "2.5"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        },
+        {
+          "id": "sarvam-chat",
+          "name": "Sarvam AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.194598",
+            "cached_prompt": "0.054055",
+            "completion": "2.486524"
+          },
+          "price_effective_from": "2026-12-09T15:15:00.000Z"
+        },
+        {
+          "id": "wafer",
+          "name": "Wafer",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.06",
+            "cached_prompt": "0.05",
+            "completion": "2.3"
+          },
+          "price_effective_from": "2026-11-04T02:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3.8-flash",
+      "display_name": "Qwen3.8 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.113",
+        "cached_prompt": "0.0141",
+        "completion": "0.382"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.113",
+            "cached_prompt": "0.0141",
+            "completion": "0.382"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3.8-max",
+      "display_name": "Qwen3.8 Max",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 256000,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "1.65",
+        "cached_prompt": "0.206",
+        "completion": "4.951"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.65",
+            "cached_prompt": "0.206",
+            "completion": "4.951"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "reflection/beam-1.0-501b-a23b",
+      "display_name": "Beam 1.0 501B A23B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 1048576,
+      "pricing_usd_per_million": {
+        "prompt": "0.25",
+        "cached_prompt": "0.05",
+        "completion": "1"
+      },
+      "providers": [
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.25",
+            "cached_prompt": "0.05",
+            "completion": "1"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.3",
+            "cached_prompt": "0.04",
+            "completion": "1"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "sarvamai/sarvam-105b",
+      "display_name": "Sarvam 105B",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 128000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "0.10811",
+        "cached_prompt": "0.002703",
+        "completion": "0.270275"
+      },
+      "providers": [
+        {
+          "id": "sarvam-chat",
+          "name": "Sarvam AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.10811",
+            "cached_prompt": "0.002703",
+            "completion": "0.270275"
+          },
+          "price_effective_from": "2026-12-09T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "sarvamai/sarvam-105b-conversations",
+      "display_name": "Sarvam 105B Conversations",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 32000,
+      "max_output_tokens": 32000,
+      "pricing_usd_per_million": {
+        "prompt": "0.10811",
+        "cached_prompt": "0.002703",
+        "completion": "0.270275"
+      },
+      "providers": [
+        {
+          "id": "sarvam-chat",
+          "name": "Sarvam AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.10811",
+            "cached_prompt": "0.002703",
+            "completion": "0.270275"
+          },
+          "price_effective_from": "2026-12-09T15:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "scaledown/extract-1",
+      "display_name": "ScaleDown Extract-1",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.05",
+        "completion": "0"
+      },
+      "providers": [
+        {
+          "id": "scaledown",
+          "name": "ScaleDown",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.05",
+            "completion": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scaledown/summarize-1",
+      "display_name": "ScaleDown Summarize-1",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.05",
+        "completion": "0"
+      },
+      "providers": [
+        {
+          "id": "scaledown",
+          "name": "ScaleDown",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.05",
+            "completion": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scaledown/toolcall-1",
+      "display_name": "ScaleDown Toolcall-1",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": null,
+      "pricing_usd_per_million": {
+        "prompt": "0.05",
+        "completion": "0"
+      },
+      "providers": [
+        {
+          "id": "scaledown",
+          "name": "ScaleDown",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.05",
+            "completion": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tencent/hy3",
+      "display_name": "Hy3",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 262144,
+      "max_output_tokens": 262144,
+      "pricing_usd_per_million": {
+        "prompt": "0.14",
+        "cached_prompt": "0.035",
+        "completion": "0.58"
+      },
+      "providers": [
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.14",
+            "cached_prompt": "0.035",
+            "completion": "0.58"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "tencent/hy4",
+      "display_name": "Hy4",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 64000,
+      "pricing_usd_per_million": {
+        "prompt": "0.417",
+        "cached_prompt": "0.021",
+        "completion": "1.2505"
+      },
+      "providers": [
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.417",
+            "cached_prompt": "0.021",
+            "completion": "1.2505"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "thinkingmachines/inkling-small",
+      "display_name": "Inkling Small",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 524288,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "0.45",
+        "cached_prompt": "0.1",
+        "completion": "1.2"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.45",
+            "cached_prompt": "0.1",
+            "completion": "1.2"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "x-ai/grok-4.5",
+      "display_name": "Grok 4.5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 500000,
+      "max_output_tokens": 500000,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "cached_prompt": "0.3",
+        "completion": "6"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.3",
+            "completion": "6"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "x-ai/grok-4.6",
+      "display_name": "Grok 4.6",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 500000,
+      "max_output_tokens": 500000,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "cached_prompt": "0.5",
+        "completion": "6"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "cached_prompt": "0.5",
+            "completion": "6"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "xiaomi/mimo-v2.6-flash",
+      "display_name": "MiMo V2.6 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.14",
+        "cached_prompt": "0.0028",
+        "completion": "0.28"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.14",
+            "cached_prompt": "0.0028",
+            "completion": "0.28"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.14",
+            "cached_prompt": "0.0028",
+            "completion": "0.28"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "boundless-chat",
+          "name": "Boundless",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.14",
+            "cached_prompt": "0.0028",
+            "completion": "0.28"
+          },
+          "price_effective_from": "2026-12-02T04:50:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "xiaomi/mimo-v2.6-pro",
+      "display_name": "MiMo V2.6 Pro",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.387",
+        "cached_prompt": "0.00324",
+        "completion": "0.783"
+      },
+      "providers": [
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.387",
+            "cached_prompt": "0.00324",
+            "completion": "0.783"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.435",
+            "cached_prompt": "0.0036",
+            "completion": "0.87"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "z-ai/glm-5",
+      "display_name": "GLM 5",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 204800,
+      "max_output_tokens": 131072,
+      "pricing_usd_per_million": {
+        "prompt": "0.95",
+        "cached_prompt": "0.2",
+        "completion": "2.55"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.95",
+            "cached_prompt": "0.2",
+            "completion": "2.55"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1",
+            "cached_prompt": "0.2",
+            "completion": "3.2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z-ai/glm-5.1",
+      "display_name": "GLM 5.1",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 202752,
+      "max_output_tokens": 65535,
+      "pricing_usd_per_million": {
+        "prompt": "0.94",
+        "cached_prompt": "0.141",
+        "completion": "2.95"
+      },
+      "providers": [
+        {
+          "id": "chutes-chat",
+          "name": "Chutes",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.94",
+            "cached_prompt": "0.141",
+            "completion": "2.95"
+          },
+          "price_effective_from": "2026-12-09T03:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.21",
+            "cached_prompt": "0.6",
+            "completion": "4.2"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "z-ai/glm-5.2",
+      "display_name": "GLM 5.2",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "1.4",
+        "cached_prompt": "0.26",
+        "cache_write": "0",
+        "completion": "4.4"
+      },
+      "providers": [
+        {
+          "id": "morphllm",
+          "name": "Morph",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.4",
+            "cached_prompt": "0.26",
+            "cache_write": "0",
+            "completion": "4.4"
+          },
+          "price_effective_from": "2026-11-28T08:15:00.000Z"
+        },
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.5625",
+            "cached_prompt": "0.105",
+            "cache_write": "0",
+            "completion": "1.8"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.4",
+            "cached_prompt": "0.26",
+            "cache_write": "0",
+            "completion": "4.4"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.3",
+            "cached_prompt": "0.2",
+            "completion": "4.4"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.4",
+            "cached_prompt": "0.26",
+            "completion": "4.4"
+          }
+        },
+        {
+          "id": "chutes-chat",
+          "name": "Chutes",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.25",
+            "cached_prompt": "0.125",
+            "completion": "3.95"
+          },
+          "price_effective_from": "2026-12-09T03:15:00.000Z"
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.93",
+            "cached_prompt": "0.186",
+            "cache_write": "1.1625",
+            "completion": "3"
+          }
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.62",
+            "cached_prompt": "0.14",
+            "completion": "2.42"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "wafer",
+          "name": "Wafer",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.19",
+            "cached_prompt": "0.18",
+            "completion": "4.4"
+          },
+          "price_effective_from": "2026-11-04T02:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "z-ai/glm-5.2-fast",
+      "display_name": "GLM 5.2 Fast",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "2.6",
+        "cached_prompt": "0.4",
+        "completion": "8.8"
+      },
+      "providers": [
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "2.6",
+            "cached_prompt": "0.4",
+            "completion": "8.8"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "z-ai/glm-5.3",
+      "display_name": "GLM 5.3",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "1.68",
+        "cached_prompt": "0.31",
+        "cache_write": "0",
+        "completion": "5.28"
+      },
+      "providers": [
+        {
+          "id": "morphllm",
+          "name": "Morph",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.68",
+            "cached_prompt": "0.31",
+            "cache_write": "0",
+            "completion": "5.28"
+          },
+          "price_effective_from": "2026-11-28T08:15:00.000Z"
+        },
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.5625",
+            "cached_prompt": "0.125",
+            "cache_write": "0",
+            "completion": "2.5"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "mistral-ai",
+          "name": "Mistral AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.4",
+            "cached_prompt": "0.14",
+            "cache_write": "0",
+            "completion": "4.4"
+          },
+          "price_effective_from": "2026-10-29T15:15:00.000Z"
+        },
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.4",
+            "cached_prompt": "0.26",
+            "cache_write": "0",
+            "completion": "4.4"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.91",
+            "cached_prompt": "0.169",
+            "cache_write": "0",
+            "completion": "2.86"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.32",
+            "cached_prompt": "0.064",
+            "completion": "3"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "runinfra-chat",
+          "name": "RunInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.3",
+            "cached_prompt": "0.13",
+            "completion": "4.2"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        },
+        {
+          "id": "sail-research-chat",
+          "name": "Sail Research",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.98",
+            "cached_prompt": "0.18",
+            "completion": "3.08"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.4",
+            "cached_prompt": "0.26",
+            "completion": "4.4"
+          }
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.4",
+            "cached_prompt": "0.28",
+            "cache_write": "1.75",
+            "completion": "4.4"
+          }
+        },
+        {
+          "id": "alphash-chat",
+          "name": "Alpha.sh",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.4",
+            "cached_prompt": "0.26",
+            "completion": "4.4"
+          }
+        },
+        {
+          "id": "bitdeer-chat",
+          "name": "Bitdeer AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.63",
+            "cached_prompt": "0.117",
+            "completion": "1.98"
+          }
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.75",
+            "cached_prompt": "0.19",
+            "completion": "3"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "nodus-chat",
+          "name": "Nodus Compute",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.740933",
+            "cached_prompt": "0.348187",
+            "completion": "5.471503"
+          },
+          "price_effective_from": "2026-12-09T16:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "1.4",
+            "cached_prompt": "0.26",
+            "completion": "4.4"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        },
+        {
+          "id": "sarvam-chat",
+          "name": "Sarvam AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "1.362183",
+            "cached_prompt": "0.21622",
+            "completion": "4.21628"
+          },
+          "price_effective_from": "2026-12-09T15:15:00.000Z"
+        },
+        {
+          "id": "wafer",
+          "name": "Wafer",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.2",
+            "cached_prompt": "0.18",
+            "completion": "1.8"
+          },
+          "price_effective_from": "2026-11-04T02:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "z-ai/glm-5.3-flash",
+      "display_name": "GLM 5.3 Flash",
+      "output_modalities": [
+        "text"
+      ],
+      "context_length": 1048576,
+      "max_output_tokens": 524288,
+      "pricing_usd_per_million": {
+        "prompt": "0.18",
+        "cached_prompt": "0.036",
+        "cache_write": "0",
+        "completion": "0.6"
+      },
+      "providers": [
+        {
+          "id": "morphllm",
+          "name": "Morph",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.18",
+            "cached_prompt": "0.036",
+            "cache_write": "0",
+            "completion": "0.6"
+          },
+          "price_effective_from": "2026-11-28T08:15:00.000Z"
+        },
+        {
+          "id": "deepinfra-chat",
+          "name": "DeepInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.03",
+            "cache_write": "0",
+            "completion": "0.5"
+          },
+          "price_effective_from": "2026-12-03T03:15:00.000Z"
+        },
+        {
+          "id": "nebius-chat",
+          "name": "Nebius",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.03",
+            "cache_write": "0",
+            "completion": "0.5"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "novita-chat",
+          "name": "Novita AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.03",
+            "cache_write": "0",
+            "completion": "0.5"
+          },
+          "price_effective_from": "2026-11-28T04:00:00.000Z"
+        },
+        {
+          "id": "inference-net-chat",
+          "name": "Inference.net",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "cached_prompt": "0.029",
+            "completion": "0.35"
+          },
+          "price_effective_from": "2026-12-08T19:15:00.000Z"
+        },
+        {
+          "id": "runinfra-chat",
+          "name": "RunInfra",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.11",
+            "cached_prompt": "0.03",
+            "completion": "0.45"
+          },
+          "price_effective_from": "2026-12-05T04:15:00.000Z"
+        },
+        {
+          "id": "streamlake",
+          "name": "StreamLake",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.03",
+            "completion": "0.5"
+          }
+        },
+        {
+          "id": "doubleword-chat",
+          "name": "Doubleword",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.03",
+            "cache_write": "0.1875",
+            "completion": "0.5"
+          }
+        },
+        {
+          "id": "munito",
+          "name": "Munito AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.13",
+            "cached_prompt": "0.027",
+            "completion": "0.45"
+          },
+          "price_effective_from": "2026-11-04T23:15:00.000Z"
+        },
+        {
+          "id": "50x-chat",
+          "name": "50X",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.08",
+            "cached_prompt": "0.016",
+            "completion": "0.27"
+          },
+          "price_effective_from": "2026-12-09T10:05:00.000Z"
+        },
+        {
+          "id": "bitdeer-chat",
+          "name": "Bitdeer AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.0825",
+            "cached_prompt": "0.0165",
+            "completion": "0.275"
+          }
+        },
+        {
+          "id": "boundless-chat",
+          "name": "Boundless",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.12",
+            "cached_prompt": "0.024",
+            "completion": "0.4"
+          },
+          "price_effective_from": "2026-12-02T04:50:00.000Z"
+        },
+        {
+          "id": "coreweave-chat",
+          "name": "CoreWeave",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.12",
+            "cached_prompt": "0.02",
+            "completion": "0.38"
+          },
+          "price_effective_from": "2026-11-24T23:15:00.000Z"
+        },
+        {
+          "id": "nodus-chat",
+          "name": "Nodus Compute",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.194301",
+            "cached_prompt": "0.038861",
+            "completion": "0.647669"
+          },
+          "price_effective_from": "2026-12-09T16:15:00.000Z"
+        },
+        {
+          "id": "particle",
+          "name": "Particle AI",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1275",
+            "cached_prompt": "0.0255",
+            "completion": "0.425"
+          },
+          "price_effective_from": "2026-10-29T18:15:00.000Z"
+        },
+        {
+          "id": "phala-chat",
+          "name": "Phala",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "cached_prompt": "0.03",
+            "completion": "0.5"
+          },
+          "price_effective_from": "2026-11-25T12:45:00.000Z"
+        },
+        {
+          "id": "sarvam-chat",
+          "name": "Sarvam AI",
+          "prompt_logging": "retained",
+          "pricing_usd_per_million": {
+            "prompt": "0.145949",
+            "cached_prompt": "0.027028",
+            "completion": "0.486494"
+          },
+          "price_effective_from": "2026-12-09T15:15:00.000Z"
+        },
+        {
+          "id": "wafer",
+          "name": "Wafer",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.05",
+            "cached_prompt": "0.03",
+            "completion": "0.2"
+          },
+          "price_effective_from": "2026-11-04T02:15:00.000Z"
+        }
+      ]
+    }
+  ]
+}
