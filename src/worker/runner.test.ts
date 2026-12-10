@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { openDb, sqlitePathFromUrl, type Db } from "@/db/client";
 import { jobs } from "@/db/schema";
 import { createLogger } from "@/lib/logger";
-import { handlers as defaultHandlers, type JobHandler } from "./handlers";
+import type { JobHandler } from "./handlers";
+import { handlers as defaultHandlers } from "./registry";
 import { claimNextJob, enqueueJob, requeueInterruptedJobs } from "./queue";
 import { runOnce } from "./runner";
 

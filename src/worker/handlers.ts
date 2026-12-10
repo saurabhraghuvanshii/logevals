@@ -18,8 +18,6 @@ export class UnknownJobTypeError extends Error {
   }
 }
 
-export const handlers: Record<string, JobHandler> = {
-  noop: async (_job, ctx) => {
-    ctx.setProgress({ done: 1, total: 1 });
-  },
+export const noopJob: JobHandler = async (_job, ctx) => {
+  ctx.setProgress({ done: 1, total: 1 });
 };

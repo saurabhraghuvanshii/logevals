@@ -2,7 +2,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { openDb } from "@/db/client";
 import { getEnv } from "@/lib/env";
 import { logger } from "@/lib/logger";
-import { handlers } from "./handlers";
+import { handlers } from "./registry";
 import { requeueInterruptedJobs } from "./queue";
 import { runOnce } from "./runner";
 

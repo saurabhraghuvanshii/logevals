@@ -35,7 +35,7 @@ models-cache/
 # log files (the *.jsonl rule keeps real production logs out of git)
 *.jsonl
 !fixtures/**/*.jsonl
-logs/
+/logs/
 *.log
 npm-debug.log*
 pnpm-debug.log*
