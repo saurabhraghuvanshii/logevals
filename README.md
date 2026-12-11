@@ -42,6 +42,19 @@ JUDGE_MODEL=mock/judge
 
 Then run `pnpm mock:gateway` in a third terminal. Runs made this way are stored with `profile: "mock"`. Switch to `MODEL_PROFILE=real` and the RouterPlus base URL once you have credit.
 
+## Run on the Claude API (direct mode)
+
+Calls Anthropic directly instead of a gateway, with the models in `models.direct.config.ts` (incumbent Claude Fable 5.1, candidates from Fable 5 down to Sonnet 5) and list prices from `catalogs/anthropic.json`. In `.env.local`:
+
+```sh
+MODEL_PROFILE=direct
+ANTHROPIC_API_KEY=sk-ant-...
+JUDGE_MODEL=claude-fable-5-1
+LABELER_MODEL=claude-sonnet-5
+```
+
+Run `pnpm claude:smoke` first: one tiny call per model (a few cents) to check the key, model IDs, streaming and tool calls. Cost in this mode is list price times usage, since the Claude API returns no cost. Request fields a model rejects (`temperature` on newer models, forced `tool_choice`, `json_object`) are dropped and the replay is flagged. RouterPlus stays available as `MODEL_PROFILE=real`.
+
 ## Scoring
 
 When a run's replays finish, the worker scores every candidate answer against the incumbent's logged answer. Deterministic checks run first (valid JSON and schema, tool name and arguments, same label, no refusal); a failed check is `worse` with no judge call, and identical answers are `equal`. The rest go to the judge model (`JUDGE_*` env), twice with the answers swapped; if the two calls disagree the result is `equal`. `GET /api/runs/:id/scores` gives each (cluster, model) its non-inferiority rate, a 95% bootstrap interval and its case count, and `PATCH /api/scores/:id` records a reviewer's override.

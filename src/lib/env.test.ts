@@ -53,6 +53,31 @@ describe("parseEnv", () => {
     }
   });
 
+  it("needs ANTHROPIC_API_KEY only for the direct profile", () => {
+    expect(parseEnv(valid).MODEL_PROFILE).toBe("real");
+    expect(() => parseEnv({ ...valid, MODEL_PROFILE: "direct" })).toThrow(
+      "ANTHROPIC_API_KEY is missing",
+    );
+    expect(parseEnv({ ...valid, MODEL_PROFILE: "direct", ANTHROPIC_API_KEY: "k" })).toMatchObject({
+      MODEL_PROFILE: "direct",
+    });
+    // Direct mode does not need the gateway or judge endpoints.
+    const direct = parseEnv({
+      ...valid,
+      MODEL_PROFILE: "direct",
+      ANTHROPIC_API_KEY: "k",
+      GATEWAY_BASE_URL: "",
+      GATEWAY_API_KEY: undefined,
+      JUDGE_BASE_URL: undefined,
+      JUDGE_API_KEY: " ",
+    });
+    expect(direct.GATEWAY_BASE_URL).toBeUndefined();
+    expect(direct.JUDGE_API_KEY).toBeUndefined();
+    expect(() => parseEnv({ ...valid, JUDGE_API_KEY: undefined })).toThrow(
+      "JUDGE_API_KEY is missing",
+    );
+  });
+
   it("rejects an out-of-range quality bar", () => {
     expect(() => parseEnv({ ...valid, QUALITY_BAR: "1.5" })).toThrow(/QUALITY_BAR/);
   });

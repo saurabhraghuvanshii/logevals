@@ -162,8 +162,11 @@ export const runs = sqliteTable(
       .notNull()
       .references(() => projects.id, { onDelete: "cascade" }),
     status: text("status", { enum: runStatus }).notNull().default("queued"),
-    /** `mock` runs used synthetic models and prices; reports must say so. */
-    profile: text("profile", { enum: ["real", "mock"] }).notNull(),
+    /**
+     * `mock` runs used synthetic models and prices; reports must say so. `direct`
+     * runs called the Claude API with cost from list prices, not a gateway.
+     */
+    profile: text("profile", { enum: ["real", "mock", "direct"] }).notNull(),
     qualityBar: real("quality_bar").notNull(),
     rerunIncumbent: integer("rerun_incumbent", { mode: "boolean" }).notNull(),
     estimateUsd: real("estimate_usd"),

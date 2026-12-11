@@ -3,9 +3,10 @@ import { resolve } from "node:path";
 import { modelCatalogSchema, type ModelCatalog } from "@/core/models/catalog";
 import { resolveModels, type ModelConfig, type ResolvedModel } from "@/core/models/resolve";
 import { models as realModels } from "../../models.config";
+import { directModels } from "../../models.direct.config";
 import { mockModels } from "../../models.mock.config";
 
-export type ModelProfileName = "real" | "mock";
+export type ModelProfileName = "real" | "mock" | "direct";
 
 export type ModelProfile = {
   name: ModelProfileName;
@@ -18,11 +19,12 @@ export type ModelProfile = {
 const SOURCES: Record<ModelProfileName, { catalogPath: string; configs: ModelConfig[] }> = {
   real: { catalogPath: "src/generated/model-catalog.json", configs: realModels },
   mock: { catalogPath: "fixtures/mock-catalog.json", configs: mockModels },
+  direct: { catalogPath: "catalogs/anthropic.json", configs: directModels },
 };
 
 const cache = new Map<ModelProfileName, ModelProfile>();
 
-/** The chosen models with catalog prices. Mock and real are never mixed. */
+/** The chosen models with catalog prices. Profiles are never mixed. */
 export function loadModelProfile(name: ModelProfileName): ModelProfile {
   const hit = cache.get(name);
   if (hit) return hit;

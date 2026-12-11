@@ -1,0 +1,174 @@
+{
+  "source": "anthropic: list prices from https://platform.claude.com/docs/en/about-claude/pricing (standard input/output, no caching or batch), checked 2026-12-12. Copy by hand; re-check before relying on them.",
+  "syncedAt": "2026-12-12T00:00:00.000Z",
+  "models": [
+    {
+      "id": "claude-fable-5",
+      "display_name": "Claude Fable 5",
+      "output_modalities": ["text"],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "10",
+        "completion": "50"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "pricing_usd_per_million": {
+            "prompt": "10",
+            "completion": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-fable-5-1",
+      "display_name": "Claude Fable 5.1",
+      "output_modalities": ["text"],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "10",
+        "completion": "50"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "pricing_usd_per_million": {
+            "prompt": "10",
+            "completion": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-6",
+      "display_name": "Claude Opus 4.6",
+      "output_modalities": ["text"],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "5",
+        "completion": "25"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "completion": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-7",
+      "display_name": "Claude Opus 4.7",
+      "output_modalities": ["text"],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "5",
+        "completion": "25"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "completion": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-8",
+      "display_name": "Claude Opus 4.8",
+      "output_modalities": ["text"],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "5",
+        "completion": "25"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "completion": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5",
+      "display_name": "Claude Opus 5",
+      "output_modalities": ["text"],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "5",
+        "completion": "25"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "pricing_usd_per_million": {
+            "prompt": "5",
+            "completion": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "output_modalities": ["text"],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "4",
+        "completion": "20"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "pricing_usd_per_million": {
+            "prompt": "4",
+            "completion": "20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5",
+      "display_name": "Claude Sonnet 5",
+      "output_modalities": ["text"],
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "pricing_usd_per_million": {
+        "prompt": "2",
+        "completion": "10"
+      },
+      "providers": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "pricing_usd_per_million": {
+            "prompt": "2",
+            "completion": "10"
+          }
+        }
+      ]
+    }
+  ]
+}

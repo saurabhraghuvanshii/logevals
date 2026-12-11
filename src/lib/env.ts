@@ -19,8 +19,13 @@ export const envSchema = z.object({
   REPLAY_CONCURRENCY: positiveInt,
   QUALITY_BAR: fraction,
   MAX_EVAL_CASES_PER_CLUSTER: positiveInt,
-  /** `mock` uses the synthetic models of the local mock gateway; `real` uses models.config.ts. */
-  MODEL_PROFILE: z.enum(["real", "mock"], "must be real or mock").default("real"),
+  /**
+   * `real`: RouterPlus with models.config.ts. `mock`: the local mock gateway.
+   * `direct`: the Claude API with models.direct.config.ts (needs ANTHROPIC_API_KEY).
+   */
+  MODEL_PROFILE: z.enum(["real", "mock", "direct"], "must be real, mock or direct").default("real"),
+  /** Claude API key, used when MODEL_PROFILE=direct (replays, judge and labeller). */
+  ANTHROPIC_API_KEY: z.string().trim().optional(),
   /** Runs whose estimated cost is above this need explicit confirmation. */
   RUN_BUDGET_USD: z
     .string()
@@ -30,7 +35,25 @@ export const envSchema = z.object({
     .pipe(z.number("must be a number").positive()),
 });
 
-export type Env = z.infer<typeof envSchema>;
+const blankToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
+
+/**
+ * The direct profile calls the Claude API for replays, the judge and the labeller,
+ * so it needs ANTHROPIC_API_KEY and not the gateway or judge endpoints (keep them
+ * set if you want to switch back to RouterPlus).
+ */
+const directEnvSchema = envSchema.extend({
+  GATEWAY_BASE_URL: z.preprocess(blankToUndefined, url.optional()),
+  GATEWAY_API_KEY: z.preprocess(blankToUndefined, required.optional()),
+  JUDGE_BASE_URL: z.preprocess(blankToUndefined, url.optional()),
+  JUDGE_API_KEY: z.preprocess(blankToUndefined, required.optional()),
+  ANTHROPIC_API_KEY: required,
+});
+
+/** Either profile: gateway and judge settings may be absent in direct mode, the Claude key outside it. */
+export type Env = Omit<z.infer<typeof directEnvSchema>, "ANTHROPIC_API_KEY"> & {
+  ANTHROPIC_API_KEY?: string | undefined;
+};
 
 export class EnvError extends Error {
   override readonly name = "EnvError";
@@ -47,7 +70,8 @@ type RawEnv = Record<string, string | undefined>;
 
 /** Validates a raw env object. Error messages name variables, never their values. */
 export function parseEnv(raw: RawEnv): Env {
-  return parseEnvSubset(envSchema, raw);
+  const direct = raw.MODEL_PROFILE?.trim() === "direct";
+  return direct ? parseEnvSubset(directEnvSchema, raw) : parseEnvSubset(envSchema, raw);
 }
 
 /** For scripts that need only some variables, e.g. `envSchema.pick({ MODEL_CATALOG_URL: true })`. */

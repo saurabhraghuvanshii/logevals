@@ -24,7 +24,7 @@ export function createRun(
   db: Db,
   args: {
     projectId: string;
-    profile: "real" | "mock";
+    profile: "real" | "mock" | "direct";
     qualityBar: number;
     rerunIncumbent: boolean;
     estimateUsd: number;
