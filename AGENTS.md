@@ -88,6 +88,7 @@ pnpm db:generate  # drizzle migrations
 pnpm db:migrate
 pnpm demo:seed    # generate the demo log file
 pnpm models:sync  # pull model prices from the RouterPlus catalog
+pnpm mock:gateway # local mock gateway for runs without credit (MODEL_PROFILE=mock)
 ```
 
 ## Definition of done for any task

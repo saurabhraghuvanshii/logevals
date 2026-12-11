@@ -68,6 +68,17 @@ describe("worker", () => {
     expect(claimNextJob(db)).toBeNull();
   });
 
+  it("requeues a job interrupted by worker shutdown instead of failing it", async () => {
+    const id = enqueueJob(db, "stoppable");
+    const shutdown = new AbortController();
+    const stoppable: JobHandler = async (_job, ctx) => {
+      shutdown.abort();
+      if (ctx.signal.aborted) throw new Error("stopped mid-job");
+    };
+    await runOnce(db, { stoppable }, silent, shutdown.signal);
+    expect(getJob(id)).toMatchObject({ status: "queued", error: null, lockedAt: null });
+  });
+
   it("requeues jobs left running by a crashed worker", () => {
     const id = enqueueJob(db, "noop");
     claimNextJob(db);

@@ -26,6 +26,19 @@ pnpm dev      # web app on http://localhost:3000
 pnpm worker   # job worker (separate terminal)
 ```
 
+## Run without gateway credit (mock mode)
+
+A local mock of the gateway serves synthetic `mock/*` models with made-up prices (`fixtures/mock-catalog.json`, `models.mock.config.ts`). In `.env.local` set:
+
+```sh
+MODEL_PROFILE=mock
+GATEWAY_BASE_URL=http://localhost:4010/v1
+GATEWAY_API_KEY=mock-key
+LABELER_MODEL=mock/labeler
+```
+
+Then run `pnpm mock:gateway` in a third terminal. Runs made this way are stored with `profile: "mock"`. Switch to `MODEL_PROFILE=real` and the RouterPlus base URL once you have credit.
+
 ## Check
 
 ```sh

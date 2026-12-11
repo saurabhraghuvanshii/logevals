@@ -50,6 +50,11 @@ export function failJob(db: Db, id: string, error: string, now: Date = new Date(
     .run();
 }
 
+/** Puts a job back in the queue, e.g. when the worker stops in the middle of it. */
+export function requeueJob(db: Db, id: string): void {
+  db.update(jobs).set({ status: "queued", lockedAt: null }).where(eq(jobs.id, id)).run();
+}
+
 /**
  * There is one worker process, so any job still "running" at startup was
  * interrupted. Put it back in the queue; handlers must be resumable.

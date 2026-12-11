@@ -1,0 +1,152 @@
+{
+  "source": "mock: synthetic models and prices for local runs without gateway credit. Not real.",
+  "syncedAt": "2026-12-11T00:00:00.000Z",
+  "models": [
+    {
+      "id": "mock/balanced-medium",
+      "display_name": "Mock Balanced Medium",
+      "output_modalities": ["text"],
+      "context_length": 131072,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "0.6",
+        "completion": "2.4"
+      },
+      "providers": [
+        {
+          "id": "mock-provider",
+          "name": "Mock Provider",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.6",
+            "completion": "2.4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mock/fast-small",
+      "display_name": "Mock Fast Small",
+      "output_modalities": ["text"],
+      "context_length": 131072,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "0.15",
+        "completion": "0.6"
+      },
+      "providers": [
+        {
+          "id": "mock-provider",
+          "name": "Mock Provider",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.15",
+            "completion": "0.6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mock/frontier-large",
+      "display_name": "Mock Frontier Large",
+      "output_modalities": ["text"],
+      "context_length": 131072,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "3",
+        "completion": "15"
+      },
+      "providers": [
+        {
+          "id": "mock-provider",
+          "name": "Mock Provider",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "3",
+            "completion": "15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mock/judge",
+      "display_name": "Mock Judge",
+      "output_modalities": ["text"],
+      "context_length": 131072,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "0.5",
+        "completion": "2"
+      },
+      "providers": [
+        {
+          "id": "mock-provider",
+          "name": "Mock Provider",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.5",
+            "completion": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mock/labeler",
+      "display_name": "Mock Labeler",
+      "output_modalities": ["text"],
+      "context_length": 131072,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "0.1",
+        "completion": "0.4"
+      },
+      "providers": [
+        {
+          "id": "mock-provider",
+          "name": "Mock Provider",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.1",
+            "completion": "0.4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mock/tiny-notools",
+      "display_name": "Mock Tiny (no tools)",
+      "output_modalities": ["text"],
+      "context_length": 131072,
+      "max_output_tokens": 16384,
+      "pricing_usd_per_million": {
+        "prompt": "0.04",
+        "completion": "0.16"
+      },
+      "providers": [
+        {
+          "id": "mock-provider",
+          "name": "Mock Provider",
+          "prompt_logging": "none",
+          "pricing_usd_per_million": {
+            "prompt": "0.04",
+            "completion": "0.16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mock/unpriced-beta",
+      "display_name": "Mock Unpriced Beta",
+      "output_modalities": ["text"],
+      "context_length": 131072,
+      "max_output_tokens": 16384,
+      "providers": [
+        {
+          "id": "mock-provider",
+          "name": "Mock Provider",
+          "prompt_logging": "none"
+        }
+      ]
+    }
+  ]
+}

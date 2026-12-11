@@ -9,7 +9,10 @@ import { jsonError } from "@/lib/api";
  * Downloads the eval set as JSONL, one `{ id, input, expected, metadata, tags }`
  * line per non-excluded case (the Braintrust dataset record shape).
  */
-export async function GET(_request: Request, ctx: RouteContext<"/api/projects/[id]/eval-set.jsonl">) {
+export async function GET(
+  _request: Request,
+  ctx: RouteContext<"/api/projects/[id]/eval-set.jsonl">,
+) {
   const { id } = await ctx.params;
   const db = getDb();
   const project = db.select().from(projects).where(eq(projects.id, id)).get();

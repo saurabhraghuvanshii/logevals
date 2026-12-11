@@ -2,8 +2,10 @@ import { resolve } from "node:path";
 import { createTransformersEmbedder } from "@/core/embed/transformers";
 import type { Embedder } from "@/core/embed/embedder";
 import { getEnv } from "@/lib/env";
-import { createChatClient, textCompleter } from "@/lib/gateway";
+import { createChatClient, streamingTransport, textCompleter } from "@/lib/gateway";
 import type { ClusterDeps } from "./jobs/cluster";
+import type { ReplayDeps } from "./jobs/replay";
+import { REPLAY_DEFAULTS } from "@/core/replay/replayOne";
 
 /** Downloaded embedding models live here (git-ignored with the rest of data/). */
 export const MODELS_CACHE_DIR = resolve("data/models-cache");
@@ -29,4 +31,17 @@ export function clusterDeps(): ClusterDeps {
       env.LABELER_MODEL,
     ),
   };
+}
+
+/** Real dependencies for the replay job. The SDK does not retry; `replayOne` does. */
+export function replayDeps(): ReplayDeps {
+  const env = getEnv();
+  const client = createChatClient({
+    baseURL: env.GATEWAY_BASE_URL,
+    apiKey: env.GATEWAY_API_KEY,
+    maxRetries: 0,
+    // Backstop only; replayOne enforces REPLAY_DEFAULTS.timeoutMs per attempt.
+    timeoutMs: REPLAY_DEFAULTS.timeoutMs + 5_000,
+  });
+  return { transport: streamingTransport(client), concurrency: env.REPLAY_CONCURRENCY };
 }

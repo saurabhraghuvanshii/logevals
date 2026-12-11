@@ -147,3 +147,94 @@ export const evalCases = sqliteTable(
     index("eval_cases_cluster_idx").on(t.clusterId),
   ],
 );
+
+export const runStatus = ["queued", "running", "done", "failed", "cancelled"] as const;
+export type RunStatus = (typeof runStatus)[number];
+
+/** One head-to-head of candidate models on a project's eval set. */
+export const runs = sqliteTable(
+  "runs",
+  {
+    id: text("id").primaryKey(),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    status: text("status", { enum: runStatus }).notNull().default("queued"),
+    /** `mock` runs used synthetic models and prices; reports must say so. */
+    profile: text("profile", { enum: ["real", "mock"] }).notNull(),
+    qualityBar: real("quality_bar").notNull(),
+    rerunIncumbent: integer("rerun_incumbent", { mode: "boolean" }).notNull(),
+    estimateUsd: real("estimate_usd"),
+    /** Catalog sync time of the prices used for the estimate and catalog costs. */
+    pricesAsOf: text("prices_as_of").notNull(),
+    jobId: text("job_id"),
+    error: text("error"),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(now),
+    startedAt: integer("started_at", { mode: "timestamp_ms" }),
+    finishedAt: integer("finished_at", { mode: "timestamp_ms" }),
+  },
+  (t) => [index("runs_project_idx").on(t.projectId)],
+);
+
+/** Models in a run, with the prices and capabilities they had when the run was created. */
+export const runCandidates = sqliteTable(
+  "run_candidates",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    runId: text("run_id")
+      .notNull()
+      .references(() => runs.id, { onDelete: "cascade" }),
+    modelId: text("model_id").notNull(),
+    label: text("label").notNull(),
+    role: text("role", { enum: ["incumbent", "candidate"] }).notNull(),
+    supportsTools: integer("supports_tools", { mode: "boolean" }).notNull(),
+    supportsJsonMode: integer("supports_json_mode", { mode: "boolean" }).notNull(),
+    inputPricePerMTok: real("input_price_per_mtok"),
+    outputPricePerMTok: real("output_price_per_mtok"),
+  },
+  (t) => [uniqueIndex("run_candidates_run_model_uq").on(t.runId, t.modelId)],
+);
+
+export const replayStatus = ["ok", "error", "skipped"] as const;
+export type ReplayStatus = (typeof replayStatus)[number];
+
+/** One eval case replayed on one model. A run never repeats an `ok` or `skipped` replay. */
+export const replays = sqliteTable(
+  "replays",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    runId: text("run_id")
+      .notNull()
+      .references(() => runs.id, { onDelete: "cascade" }),
+    evalCaseId: text("eval_case_id")
+      .notNull()
+      .references(() => evalCases.id, { onDelete: "cascade" }),
+    modelId: text("model_id").notNull(),
+    status: text("status", { enum: replayStatus }).notNull(),
+    output: text("output", { mode: "json" }).$type<IncumbentOutput>(),
+    finishReason: text("finish_reason"),
+    ttftMs: real("ttft_ms"),
+    totalMs: real("total_ms"),
+    promptTokens: integer("prompt_tokens"),
+    completionTokens: integer("completion_tokens"),
+    /** `usage.cost` from the gateway: the real cost. */
+    costUsd: real("cost_usd"),
+    catalogCostUsd: real("catalog_cost_usd"),
+    costMismatch: integer("cost_mismatch", { mode: "boolean" }).notNull().default(false),
+    attempts: integer("attempts"),
+    retries: integer("retries").notNull().default(0),
+    /** Non-empty means the gateway changed the request: not comparable. */
+    droppedParams: text("dropped_params", { mode: "json" })
+      .$type<string[]>()
+      .notNull()
+      .default(sql`'[]'`),
+    errorKind: text("error_kind"),
+    errorMessage: text("error_message"),
+    skipReason: text("skip_reason"),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(now),
+  },
+  (t) => [
+    uniqueIndex("replays_run_case_model_uq").on(t.runId, t.evalCaseId, t.modelId),
+    index("replays_run_model_idx").on(t.runId, t.modelId),
+  ],
+);

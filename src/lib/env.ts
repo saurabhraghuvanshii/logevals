@@ -19,6 +19,15 @@ export const envSchema = z.object({
   REPLAY_CONCURRENCY: positiveInt,
   QUALITY_BAR: fraction,
   MAX_EVAL_CASES_PER_CLUSTER: positiveInt,
+  /** `mock` uses the synthetic models of the local mock gateway; `real` uses models.config.ts. */
+  MODEL_PROFILE: z.enum(["real", "mock"], "must be real or mock").default("real"),
+  /** Runs whose estimated cost is above this need explicit confirmation. */
+  RUN_BUDGET_USD: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? Number(v) : 5))
+    .pipe(z.number("must be a number").positive()),
 });
 
 export type Env = z.infer<typeof envSchema>;

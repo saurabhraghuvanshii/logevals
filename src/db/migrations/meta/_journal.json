@@ -29,6 +29,13 @@
       "when": 1797009617174,
       "tag": "0003_dusty_franklin_richards",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797011249597,
+      "tag": "0004_bored_abomination",
+      "breakpoints": true
     }
   ]
 }
