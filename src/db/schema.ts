@@ -1,5 +1,13 @@
 import { sql } from "drizzle-orm";
-import { integer, sqliteTable, text, index, uniqueIndex } from "drizzle-orm/sqlite-core";
+import {
+  blob,
+  integer,
+  real,
+  sqliteTable,
+  text,
+  index,
+  uniqueIndex,
+} from "drizzle-orm/sqlite-core";
 import { taskKinds, type IncumbentOutput, type ReplayableRequest } from "@/core/ingest/types";
 
 export const jobStatus = ["queued", "running", "done", "failed"] as const;
@@ -60,4 +68,48 @@ export const logRecords = sqliteTable(
     uniqueIndex("log_records_project_hash_uq").on(t.projectId, t.hash),
     index("log_records_project_cluster_idx").on(t.projectId, t.clusterId),
   ],
+);
+
+/** One combined vector per log record (Float32 BLOB) plus its 2D position for the scatter plot. */
+export const embeddings = sqliteTable(
+  "embeddings",
+  {
+    recordId: integer("record_id")
+      .primaryKey()
+      .references(() => logRecords.id, { onDelete: "cascade" }),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    model: text("model").notNull(),
+    vector: blob("vector", { mode: "buffer" }).notNull(),
+    x: real("x"),
+    y: real("y"),
+  },
+  (t) => [index("embeddings_project_idx").on(t.projectId)],
+);
+
+export const labelSources = ["model", "fallback", "manual"] as const;
+export type LabelSource = (typeof labelSources)[number];
+
+export const clusters = sqliteTable(
+  "clusters",
+  {
+    id: text("id").primaryKey(),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    /** 1-based position by size at clustering time; "Cluster N" uses it. */
+    ordinal: integer("ordinal").notNull(),
+    label: text("label").notNull(),
+    description: text("description").notNull().default(""),
+    labelSource: text("label_source", { enum: labelSources }).notNull(),
+    taskKind: text("task_kind", { enum: taskKinds }).notNull(),
+    size: integer("size").notNull(),
+    trafficShare: real("traffic_share").notNull(),
+    centroid: blob("centroid", { mode: "buffer" }).notNull(),
+    x: real("x"),
+    y: real("y"),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(now),
+  },
+  (t) => [index("clusters_project_idx").on(t.projectId)],
 );

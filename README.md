@@ -15,6 +15,8 @@ pnpm db:migrate              # creates data/app.db
 pnpm models:sync             # pulls model prices from the RouterPlus catalog
 ```
 
+The first clustering job downloads the local embedding model (about 23 MB) into `data/models-cache/`.
+
 Then pick your incumbent and candidate models in `models.config.ts`. Every ID must exist in `src/generated/model-catalog.json`.
 
 ## Run
