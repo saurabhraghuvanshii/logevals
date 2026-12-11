@@ -89,6 +89,7 @@ pnpm db:migrate
 pnpm demo:seed    # generate the demo log file
 pnpm models:sync  # pull model prices from the RouterPlus catalog
 pnpm mock:gateway # local mock gateway for runs without credit (MODEL_PROFILE=mock)
+pnpm judge:sanity # judge agreement on 20 hand-labelled pairs (calls the judge model)
 ```
 
 ## Definition of done for any task

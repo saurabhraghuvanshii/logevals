@@ -8,6 +8,7 @@
     "start": "next start",
     "worker": "tsx --env-file-if-exists=.env.local src/worker/index.ts",
     "mock:gateway": "tsx --env-file-if-exists=.env.local scripts/mock-gateway.ts",
+    "judge:sanity": "tsx --env-file-if-exists=.env.local scripts/judge-sanity.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -20,6 +21,7 @@
   "dependencies": {
     "@base-ui/react": "1.9.0",
     "@huggingface/transformers": "4.3.2",
+    "ajv": "8.20.0",
     "better-sqlite3": "13.2.0",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",

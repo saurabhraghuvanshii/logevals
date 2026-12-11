@@ -10,6 +10,8 @@ import {
 } from "drizzle-orm/sqlite-core";
 import { taskKinds, type IncumbentOutput, type ReplayableRequest } from "@/core/ingest/types";
 import { STRATA } from "@/core/sample/types";
+import type { Vote } from "@/core/score/judge";
+import { SCORE_METHODS, VERDICTS, type CheckResult } from "@/core/score/types";
 
 export const jobStatus = ["queued", "running", "done", "failed"] as const;
 export type JobStatus = (typeof jobStatus)[number];
@@ -237,4 +239,39 @@ export const replays = sqliteTable(
     uniqueIndex("replays_run_case_model_uq").on(t.runId, t.evalCaseId, t.modelId),
     index("replays_run_model_idx").on(t.runId, t.modelId),
   ],
+);
+
+/**
+ * One candidate replay scored against the incumbent's logged answer. `verdict` is
+ * null while the judge has not decided (or failed); the score job retries those.
+ * A reviewer's override is kept beside the original verdict and wins in the stats.
+ */
+export const scores = sqliteTable(
+  "scores",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    runId: text("run_id")
+      .notNull()
+      .references(() => runs.id, { onDelete: "cascade" }),
+    replayId: integer("replay_id")
+      .notNull()
+      .references(() => replays.id, { onDelete: "cascade" }),
+    hardChecks: text("hard_checks", { mode: "json" }).$type<CheckResult[]>().notNull(),
+    hardChecksPassed: integer("hard_checks_passed", { mode: "boolean" }).notNull(),
+    verdict: text("verdict", { enum: VERDICTS }),
+    method: text("method", { enum: SCORE_METHODS }),
+    reasoning: text("reasoning"),
+    judgeModel: text("judge_model"),
+    judgeVotes: text("judge_votes", { mode: "json" }).$type<Vote[]>(),
+    judgeCalls: integer("judge_calls").notNull().default(0),
+    /** `usage.cost` of the judge calls: tracked apart from replay cost. */
+    judgeCostUsd: real("judge_cost_usd"),
+    judgeCatalogCostUsd: real("judge_catalog_cost_usd"),
+    judgeError: text("judge_error"),
+    overrideVerdict: text("override_verdict", { enum: VERDICTS }),
+    overrideNote: text("override_note"),
+    overriddenAt: integer("overridden_at", { mode: "timestamp_ms" }),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(now),
+  },
+  (t) => [uniqueIndex("scores_replay_uq").on(t.replayId), index("scores_run_idx").on(t.runId)],
 );

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { GatewayHttpError } from "@/core/replay/types";
 import type { Db } from "@/db/client";
 import { createRun, getRunStatus } from "@/db/runs";
-import { evalCases, projects, replays, runs } from "@/db/schema";
+import { evalCases, jobs, projects, replays, runs } from "@/db/schema";
 import { loadModelProfile } from "@/lib/models";
 import { fakeEmbedder } from "@/test/fakeEmbedder";
 import { mockTransport, type MockTransport } from "@/test/mockTransport";
@@ -94,7 +94,20 @@ describe("replay job", () => {
     expect(
       skipped.every((r) => r.modelId === "mock/tiny-notools" && r.skipReason === "no_tool_support"),
     ).toBe(true);
-    expect(runRow(runId)).toMatchObject({ status: "done" });
+    // Replays done: the run stays running and its job now points at the queued score job.
+    const run = runRow(runId);
+    expect(run?.status).toBe("running");
+    expect(
+      db
+        .select()
+        .from(jobs)
+        .where(eq(jobs.id, run?.jobId ?? ""))
+        .get(),
+    ).toMatchObject({
+      type: "score",
+      status: "queued",
+      payload: { runId },
+    });
     expect(progress.at(-1)).toMatchObject({ stage: "replay", done: all.length, total: all.length });
 
     const ok = all.find((r) => r.status === "ok" && r.modelId === "mock/fast-small");
@@ -139,7 +152,7 @@ describe("replay job", () => {
     const all = rows(runId);
     const cases = db.select().from(evalCases).where(eq(evalCases.excluded, false)).all().length;
     expect(all).toHaveLength(cases * profile.models.length);
-    expect(runRow(runId)?.status).toBe("done");
+    expect(runRow(runId)?.status).toBe("running");
     // Nothing that was ok before was sent again: calls = remaining work (+ 503 retries).
     const remaining = all.filter((r) => r.status === "ok").length - okBefore.length;
     expect(second.calls).toBeGreaterThanOrEqual(remaining);

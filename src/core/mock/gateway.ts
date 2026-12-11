@@ -11,6 +11,7 @@ import { chatMessageSchema, type IncumbentOutput } from "../ingest/types";
 import type { ModelCatalog } from "../models/catalog";
 import { hashString } from "../random";
 import { MOCK_BEHAVIOUR, type MockModelBehaviour } from "./behaviour";
+import { mockJudgeReply } from "./judge";
 import { detectSyntheticTask, oracleAnswer } from "./oracle";
 import {
   COOKING_SYSTEM,
@@ -145,6 +146,9 @@ function labelAnswer(messages: MockRequest["messages"]): string {
 /** The answer a mock model gives. Deterministic per model and request. */
 export function mockAnswer(modelId: string, request: MockRequest): IncumbentOutput {
   if (modelId === "mock/labeler") return { content: labelAnswer(request.messages), toolCalls: [] };
+  if (modelId === "mock/judge") {
+    return { content: mockJudgeReply(request.messages, unit), toolCalls: [] };
+  }
   const behaviour = MOCK_BEHAVIOUR[modelId];
   const task = detectSyntheticTask(request.messages);
   const good = oracleAnswer(request.messages);

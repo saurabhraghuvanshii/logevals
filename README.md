@@ -35,9 +35,20 @@ MODEL_PROFILE=mock
 GATEWAY_BASE_URL=http://localhost:4010/v1
 GATEWAY_API_KEY=mock-key
 LABELER_MODEL=mock/labeler
+JUDGE_BASE_URL=http://localhost:4010/v1
+JUDGE_API_KEY=mock-key
+JUDGE_MODEL=mock/judge
 ```
 
 Then run `pnpm mock:gateway` in a third terminal. Runs made this way are stored with `profile: "mock"`. Switch to `MODEL_PROFILE=real` and the RouterPlus base URL once you have credit.
+
+## Scoring
+
+When a run's replays finish, the worker scores every candidate answer against the incumbent's logged answer. Deterministic checks run first (valid JSON and schema, tool name and arguments, same label, no refusal); a failed check is `worse` with no judge call, and identical answers are `equal`. The rest go to the judge model (`JUDGE_*` env), twice with the answers swapped; if the two calls disagree the result is `equal`. `GET /api/runs/:id/scores` gives each (cluster, model) its non-inferiority rate, a 95% bootstrap interval and its case count, and `PATCH /api/scores/:id` records a reviewer's override.
+
+The incumbent's answer is the reference, not ground truth: a candidate that is right where the incumbent was wrong can be scored `worse`.
+
+`pnpm judge:sanity` checks the judge against 20 hand-labelled pairs and reports agreement. It calls the judge model, so it runs only when you ask.
 
 ## Check
 

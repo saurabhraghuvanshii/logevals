@@ -4,9 +4,12 @@ import { z } from "zod";
 import { replayOne, REPLAY_DEFAULTS } from "@/core/replay/replayOne";
 import { skipReason } from "@/core/replay/request";
 import { ReplayError, type ChatTransport, type ReplayErrorKind } from "@/core/replay/types";
-import type { Db } from "@/db/client";
 import { evalCases, logRecords, replays, runCandidates, runs } from "@/db/schema";
 import type { JobHandler } from "../handlers";
+import { enqueueJob } from "../queue";
+import { FATAL, setRun, settleStoppedRun, watchRun } from "./runControl";
+
+export { RunStoppedError } from "./runControl";
 
 export const replayPayloadSchema = z.object({ runId: z.string().min(1) });
 
@@ -20,22 +23,12 @@ export type ReplayDeps = {
   cancelPollMs?: number;
 };
 
-/** Errors that will hit every remaining call too: stop the run instead of burning through it. */
-const FATAL: ReadonlySet<ReplayErrorKind> = new Set(["insufficient_quota", "auth"]);
-
-export class RunStoppedError extends Error {
-  override readonly name = "RunStoppedError";
-}
-
 const PROGRESS_EVERY_MS = 500;
-
-function setRun(db: Db, runId: string, patch: Partial<typeof runs.$inferInsert>) {
-  db.update(runs).set(patch).where(eq(runs.id, runId)).run();
-}
 
 /**
  * Replays every eval case on every model of a run. Resumable: replays already
  * `ok` or `skipped` are not sent again; errors are retried on the next run of the job.
+ * When every call has been made it queues the `score` job; the run stays `running`.
  */
 export function createReplayJob(resolveDeps: () => ReplayDeps): JobHandler {
   return async (job, ctx) => {
@@ -100,21 +93,7 @@ export function createReplayJob(resolveDeps: () => ReplayDeps): JobHandler {
         .run();
     };
 
-    // One controller stops all in-flight calls: worker shutdown, cancel, or a fatal error.
-    const stop = new AbortController();
-    let stopReason: "shutdown" | "cancelled" | ReplayErrorKind | null = null;
-    const halt = (reason: NonNullable<typeof stopReason>) => {
-      if (stopReason) return;
-      stopReason = reason;
-      stop.abort();
-    };
-    const onShutdown = () => halt("shutdown");
-    ctx.signal.addEventListener("abort", onShutdown);
-    if (ctx.signal.aborted) halt("shutdown");
-    const cancelWatch = setInterval(() => {
-      const status = db.select({ s: runs.status }).from(runs).where(eq(runs.id, runId)).get()?.s;
-      if (status === "cancelled") halt("cancelled");
-    }, deps.cancelPollMs ?? 1000);
+    const control = watchRun(db, runId, ctx.signal, deps.cancelPollMs ?? 1000);
 
     const limit = pLimit(deps.concurrency);
     const tasks: Promise<void>[] = [];
@@ -129,11 +108,11 @@ export function createReplayJob(resolveDeps: () => ReplayDeps): JobHandler {
         }
         tasks.push(
           limit(async () => {
-            if (stop.signal.aborted) return;
+            if (control.signal.aborted) return;
             try {
               const r = await replayOne(deps.transport, c.request, m, {
                 timeoutMs: deps.timeoutMs ?? REPLAY_DEFAULTS.timeoutMs,
-                signal: stop.signal,
+                signal: control.signal,
                 ...(deps.retries === undefined ? {} : { retries: deps.retries }),
                 ...(deps.minRetryMs === undefined ? {} : { minRetryMs: deps.minRetryMs }),
               });
@@ -172,7 +151,7 @@ export function createReplayJob(resolveDeps: () => ReplayDeps): JobHandler {
               });
               counts.error++;
               errorsByKind[err.kind] = (errorsByKind[err.kind] ?? 0) + 1;
-              if (FATAL.has(err.kind)) halt(err.kind);
+              if (FATAL.has(err.kind)) control.halt(err.kind);
             } finally {
               report();
             }
@@ -184,29 +163,15 @@ export function createReplayJob(resolveDeps: () => ReplayDeps): JobHandler {
     try {
       await Promise.all(tasks);
     } finally {
-      clearInterval(cancelWatch);
-      ctx.signal.removeEventListener("abort", onShutdown);
+      control.dispose();
       report(true);
     }
 
     const summary = { runId, total, ...counts, errorsByKind };
-    if (stopReason === "shutdown")
-      throw new RunStoppedError("Worker stopped; the run resumes on restart");
-    if (stopReason === "cancelled") {
-      setRun(db, runId, { finishedAt: new Date() });
-      log.info("run cancelled", summary);
-      return;
-    }
-    if (stopReason) {
-      const error =
-        stopReason === "insufficient_quota"
-          ? "Stopped: the gateway reports no credit or quota left (HTTP 429 insufficient_quota)."
-          : "Stopped: the gateway rejected the API key.";
-      setRun(db, runId, { status: "failed", error, finishedAt: new Date() });
-      log.warn("run stopped", { ...summary, reason: stopReason });
-      return;
-    }
-    setRun(db, runId, { status: "done", finishedAt: new Date() });
-    log.info("replay finished", summary);
+    const reason = control.reason();
+    if (settleStoppedRun(db, log, { runId, reason, source: "gateway", summary })) return;
+    const scoreJobId = enqueueJob(db, "score", { runId });
+    setRun(db, runId, { jobId: scoreJobId });
+    log.info("replay finished; scoring queued", { ...summary, scoreJobId });
   };
 }

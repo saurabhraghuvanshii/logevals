@@ -49,6 +49,9 @@ export async function POST(request: Request, ctx: RouteContext<"/api/projects/[i
   if (unknown.length > 0) {
     return jsonError(400, `Not candidates in the ${profile.name} profile: ${unknown.join(", ")}`);
   }
+  if (wanted.includes(env.JUDGE_MODEL)) {
+    return jsonError(400, `The judge model ${env.JUDGE_MODEL} cannot also be a candidate`);
+  }
   const models = [
     ...(body.data.rerunIncumbent ? [profile.incumbent] : []),
     ...profile.candidates.filter((m) => wanted.includes(m.id)),
