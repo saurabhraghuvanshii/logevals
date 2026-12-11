@@ -79,6 +79,8 @@ export type GroupStats = RateStats & {
   byStratum: Record<Stratum, RateStats>;
   /** How often each hard check failed, by check name. */
   failedChecks: Record<string, number>;
+  /** Cases with at least one failed hard check. */
+  hardCheckFailed: number;
 };
 
 /** Rate, interval and breakdowns per (cluster, model). Groups are sorted by cluster, then model. */
@@ -119,6 +121,7 @@ export function summarizeScores(
         overridden: list.filter((c) => c.overridden).length,
         byStratum,
         failedChecks,
+        hardCheckFailed: list.filter((c) => c.failedChecks.length > 0).length,
       };
     })
     .sort((a, b) =>

@@ -63,6 +63,10 @@ The incumbent's answer is the reference, not ground truth: a candidate that is r
 
 `pnpm judge:sanity` checks the judge against 20 hand-labelled pairs and reports agreement. It calls the judge model, so it runs only when you ask.
 
+## Report and exports
+
+After scoring, `GET /api/runs/:id/report` returns the recommendation per task, savings with a range, latency, a capacity profile and the limitations. Add `?bar=0.9`, `?strict=false` or `?monthlyVolume=100000` to recompute from stored scores without re-running anything. Exports: `/report.md`, `/routing.json` (gateway-neutral), `/routerplus-policies.json` (one RouterPlus routing policy per task) and `/router.ts` (a dependency-free client helper that picks the task, model and API key for a request). Gateway key limits for the capacity check are in `limits.config.ts`.
+
 ## Check
 
 ```sh
