@@ -42,7 +42,11 @@ async function embedMissing(
 ): Promise<number> {
   const missing = and(
     eq(logRecords.projectId, projectId),
-    or(isNull(embeddings.recordId), ne(embeddings.model, deps.embeddingModel)),
+    or(
+      isNull(embeddings.recordId),
+      ne(embeddings.model, deps.embeddingModel),
+      isNull(embeddings.queryVector),
+    ),
   );
   const total =
     db
@@ -87,14 +91,14 @@ async function embedMissing(
         const t = texts[i];
         if (!t) return;
         const context = t.context ? (contextVectors.get(t.context) ?? null) : null;
-        const vector = vectorToBlob(
-          combineVectors(context, queryVectors.get(t.query) as Float32Array),
-        );
+        const query = queryVectors.get(t.query) as Float32Array;
+        const vector = vectorToBlob(combineVectors(context, query));
+        const queryVector = vectorToBlob(query);
         tx.insert(embeddings)
-          .values({ recordId: row.id, projectId, model: embedder.model, vector })
+          .values({ recordId: row.id, projectId, model: embedder.model, vector, queryVector })
           .onConflictDoUpdate({
             target: embeddings.recordId,
-            set: { model: embedder.model, vector, x: null, y: null },
+            set: { model: embedder.model, vector, queryVector, x: null, y: null },
           })
           .run();
       });

@@ -3,7 +3,7 @@ import { blobToVector, vectorToBlob } from "@/core/embed/blob";
 import { mergeCentroids, mergePositions } from "@/core/cluster/merge";
 import { majorityTaskKind } from "@/core/cluster/select";
 import type { Db } from "./client";
-import { clusters, logRecords } from "./schema";
+import { clusters, evalCases, logRecords } from "./schema";
 
 export type ClusterRow = typeof clusters.$inferSelect;
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
@@ -92,6 +92,11 @@ export function mergeClusters(db: Db, projectId: string, sourceId: string, targe
         ...mergePositions(source, target),
       })
       .where(eq(clusters.id, targetId))
+      .run();
+    // Keep the source's eval cases; they now belong to the merged cluster.
+    tx.update(evalCases)
+      .set({ clusterId: targetId })
+      .where(eq(evalCases.clusterId, sourceId))
       .run();
     tx.delete(clusters).where(eq(clusters.id, sourceId)).run();
   });

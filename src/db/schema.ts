@@ -9,6 +9,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 import { taskKinds, type IncumbentOutput, type ReplayableRequest } from "@/core/ingest/types";
+import { STRATA } from "@/core/sample/types";
 
 export const jobStatus = ["queued", "running", "done", "failed"] as const;
 export type JobStatus = (typeof jobStatus)[number];
@@ -81,7 +82,10 @@ export const embeddings = sqliteTable(
       .notNull()
       .references(() => projects.id, { onDelete: "cascade" }),
     model: text("model").notNull(),
+    /** Clustering vector: system prompt and tools combined with the last user message. */
     vector: blob("vector", { mode: "buffer" }).notNull(),
+    /** Last user message alone. Used to tell near-duplicate requests apart within a cluster. */
+    queryVector: blob("query_vector", { mode: "buffer" }),
     x: real("x"),
     y: real("y"),
   },
@@ -112,4 +116,34 @@ export const clusters = sqliteTable(
     createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(now),
   },
   (t) => [index("clusters_project_idx").on(t.projectId)],
+);
+
+/**
+ * The eval set: records sampled from each cluster. Re-sampling keeps pinned and
+ * excluded cases (exclusions stop a record from being picked again).
+ */
+export const evalCases = sqliteTable(
+  "eval_cases",
+  {
+    id: text("id").primaryKey(),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    clusterId: text("cluster_id")
+      .notNull()
+      .references(() => clusters.id, { onDelete: "cascade" }),
+    recordId: integer("record_id")
+      .notNull()
+      .references(() => logRecords.id, { onDelete: "cascade" }),
+    stratum: text("stratum", { enum: STRATA }).notNull(),
+    /** Pick order within the cluster, 0-based. */
+    rank: integer("rank").notNull(),
+    pinned: integer("pinned", { mode: "boolean" }).notNull().default(false),
+    excluded: integer("excluded", { mode: "boolean" }).notNull().default(false),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(now),
+  },
+  (t) => [
+    uniqueIndex("eval_cases_project_record_uq").on(t.projectId, t.recordId),
+    index("eval_cases_cluster_idx").on(t.clusterId),
+  ],
 );

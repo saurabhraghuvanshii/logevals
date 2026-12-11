@@ -35,6 +35,8 @@ models-cache/
 # log files (the *.jsonl rule keeps real production logs out of git)
 *.jsonl
 !fixtures/**/*.jsonl
+# Next.js route folders named like files (e.g. app/.../eval-set.jsonl/route.ts) are code.
+!src/app/**/*.jsonl/
 /logs/
 *.log
 npm-debug.log*
