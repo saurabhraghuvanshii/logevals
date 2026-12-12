@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -23,6 +23,13 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-incumbent: var(--incumbent);
+  --color-recommended: var(--recommended);
+  --color-pass: var(--pass);
+  --color-fail: var(--fail);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -67,11 +74,18 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --chart-1: oklch(0.6 0.15 250);
+  --chart-2: oklch(0.65 0.16 155);
+  --chart-3: oklch(0.7 0.16 70);
+  --chart-4: oklch(0.58 0.2 25);
+  --chart-5: oklch(0.55 0.17 300);
+  --chart-6: oklch(0.65 0.12 200);
+  --chart-7: oklch(0.6 0.13 340);
+  --chart-8: oklch(0.55 0.05 100);
+  --incumbent: oklch(0.6 0 0);
+  --recommended: oklch(0.55 0.15 155);
+  --pass: oklch(0.48 0.13 155);
+  --fail: oklch(0.53 0.2 27);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -102,11 +116,18 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --chart-1: oklch(0.7 0.14 250);
+  --chart-2: oklch(0.75 0.15 155);
+  --chart-3: oklch(0.8 0.15 70);
+  --chart-4: oklch(0.7 0.18 25);
+  --chart-5: oklch(0.7 0.15 300);
+  --chart-6: oklch(0.75 0.11 200);
+  --chart-7: oklch(0.72 0.12 340);
+  --chart-8: oklch(0.7 0.05 100);
+  --incumbent: oklch(0.708 0 0);
+  --recommended: oklch(0.72 0.15 155);
+  --pass: oklch(0.78 0.14 155);
+  --fail: oklch(0.72 0.17 27);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -126,5 +147,19 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* "Save as PDF" from the report page: no app chrome, no controls, tight margins. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html {
+    font-size: 11px;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
   }
 }

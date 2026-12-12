@@ -174,11 +174,16 @@ export const runs = sqliteTable(
     pricesAsOf: text("prices_as_of").notNull(),
     jobId: text("job_id"),
     error: text("error"),
+    /** Token of the read-only share link `/r/:token`; null until one is made. */
+    shareToken: text("share_token"),
     createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(now),
     startedAt: integer("started_at", { mode: "timestamp_ms" }),
     finishedAt: integer("finished_at", { mode: "timestamp_ms" }),
   },
-  (t) => [index("runs_project_idx").on(t.projectId)],
+  (t) => [
+    index("runs_project_idx").on(t.projectId),
+    uniqueIndex("runs_share_token_uq").on(t.shareToken),
+  ],
 );
 
 /** Models in a run, with the prices and capabilities they had when the run was created. */

@@ -67,6 +67,10 @@ The incumbent's answer is the reference, not ground truth: a candidate that is r
 
 After scoring, `GET /api/runs/:id/report` returns the recommendation per task, savings with a range, latency, a capacity profile and the limitations. Add `?bar=0.9`, `?strict=false` or `?monthlyVolume=100000` to recompute from stored scores without re-running anything. Exports: `/report.md`, `/routing.json` (gateway-neutral), `/routerplus-policies.json` (one RouterPlus routing policy per task) and `/router.ts` (a dependency-free client helper that picks the task, model and API key for a request). Gateway key limits for the capacity check are in `limits.config.ts`.
 
+## Using the app
+
+Open http://localhost:3000 with `pnpm dev` and `pnpm worker` running. Create a project, then follow the steps in the sidebar: upload a JSONL file, look over the traffic map (rename or merge tasks), check the eval set (pin or exclude cases), pick candidate models and start a run, then open the report. On the report, drag the quality bar or turn off strict mode to recompute; click "Review cases" to see both answers side by side and override a verdict. "Print / Save as PDF" gives a clean printout, and "Create share link" makes a read-only `/r/<token>` page that shows numbers and task names only, never prompts or answers. A run can be paused and resumed; finished calls are kept.
+
 ## Check
 
 ```sh
