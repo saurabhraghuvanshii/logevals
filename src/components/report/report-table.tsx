@@ -40,7 +40,7 @@ export function ReportTable({
               Quality (95% interval)
             </TableHead>
             <TableHead scope="col" className="text-right">
-              Cost / 1k requests
+              Cost / 1k
             </TableHead>
             <TableHead scope="col" className="text-right">
               p95 latency
@@ -103,9 +103,16 @@ export function ReportTable({
                   )}
                 </TableCell>
                 <TableCell className="text-right tabular-nums">
-                  {switched
-                    ? `${ms(c.latency.incumbent.totalMs.p95)} → ${ms(c.latency.recommended.totalMs.p95)}`
-                    : ms(c.latency.incumbent.totalMs.p95)}
+                  {switched ? (
+                    <>
+                      {ms(c.latency.recommended.totalMs.p95)}
+                      <span className="block text-xs text-muted-foreground">
+                        was {ms(c.latency.incumbent.totalMs.p95)}
+                      </span>
+                    </>
+                  ) : (
+                    ms(c.latency.incumbent.totalMs.p95)
+                  )}
                 </TableCell>
                 <TableCell className="text-right tabular-nums">
                   {switched && c.savingsMonthly ? (

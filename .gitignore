@@ -69,3 +69,10 @@ Thumbs.db
 
 # planning docs stay local
 .plans/
+
+# pitch material: product document, video and its sources stay local
+pitch/
+
+# demo write-ups, deploy notes and gateway feedback stay local
+docs/
+FEEDBACK.md

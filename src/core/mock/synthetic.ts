@@ -264,15 +264,19 @@ export function generateCase(task: SyntheticTask, rng: Rng): SyntheticCase {
   }
 }
 
+/** Keywords of the cooking topic the question contains (demo prompts add context around it). */
 export function cookingKeywords(question: string): readonly string[] {
-  return COOKING_TOPICS.find((t) => t.q === question)?.k ?? [];
+  return COOKING_TOPICS.find((t) => question.includes(t.q))?.k ?? [];
 }
 
+/** Label of the triage template the text contains (demo prompts add a greeting or sign-off). */
 export function triageTemplateLabel(text: string): TriageLabel | null {
   for (const label of TRIAGE_LABELS) {
     for (const template of TRIAGE_TEMPLATES[label]) {
       const pattern = new RegExp(
-        `^${template.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{(amount|month|code|order|trk)\\\}/g, ".+?")}$`,
+        template
+          .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+          .replace(/\\\{(amount|month|code|order|trk)\\\}/g, ".+?"),
       );
       if (pattern.test(text)) return label;
     }
