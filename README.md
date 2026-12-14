@@ -1,6 +1,10 @@
+
+
 # Logs to evals
 
 Most teams send every LLM request to one expensive model because they have no evals to prove a cheaper one is safe. This tool builds those evals from the logs they already have, tests cheaper models on them, and says which model each task can move to and how much that saves.
+
+https://github.com/user-attachments/assets/395c5646-31b0-46a5-8faa-175fcc0e3484
 
 ## What you get
 
