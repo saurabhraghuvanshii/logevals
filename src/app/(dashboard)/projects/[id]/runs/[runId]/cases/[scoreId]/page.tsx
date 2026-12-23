@@ -7,7 +7,7 @@ import { PageHeader, PageSkeleton, Section } from "@/components/app/page";
 import { PassFail, VerdictLabel } from "@/components/app/status";
 import { Badge } from "@/components/ui/badge";
 import { getCaseDetail } from "@/db/views";
-import { ms, usd } from "@/lib/format";
+import { METHOD_LABEL, ms, usd } from "@/lib/format";
 import { pageDb } from "@/lib/pageData";
 
 async function Content({
@@ -26,7 +26,7 @@ async function Content({
   return (
     <>
       <PageHeader
-        title={`${d.clusterLabel}: case ${d.evalCaseId}`}
+        title={d.clusterLabel ?? "Scored case"}
         description={
           <span className="flex flex-wrap items-center gap-2">
             <Badge variant="outline">{d.stratum}</Badge>
@@ -41,6 +41,11 @@ async function Content({
         }
       />
 
+      <div className="rounded-xl bg-muted p-4">
+        <p className="text-xs text-muted-foreground">User asked</p>
+        <p className="text-base">{d.prompt || "(no user text)"}</p>
+      </div>
+
       <div className="flex flex-wrap items-center gap-4 rounded-xl p-4 ring-1 ring-foreground/10">
         <div>
           <p className="text-xs text-muted-foreground">Verdict for the candidate</p>
@@ -53,7 +58,7 @@ async function Content({
           </p>
         ) : (
           <p className="text-sm text-muted-foreground">
-            Decided by: {s.method ?? "not scored yet"}
+            Decided by: {s.method ? (METHOD_LABEL[s.method] ?? s.method) : "not scored yet"}
           </p>
         )}
         <p className="text-sm text-muted-foreground">

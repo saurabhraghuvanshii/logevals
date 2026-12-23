@@ -31,3 +31,13 @@ export const plural = (n: number, one: string, many = `${one}s`) =>
 
 export const dateTime = (d: Date | null | undefined) =>
   d ? d.toISOString().slice(0, 16).replace("T", " ") + " UTC" : "—";
+
+/** How a score was decided, in words. */
+export const METHOD_LABEL: Record<string, string> = {
+  identical: "identical answer",
+  hard_check: "failed a hard check",
+  label_match: "label compared",
+  exact_match: "exact match",
+  judge: "judge",
+  unsupported: "could not run",
+};

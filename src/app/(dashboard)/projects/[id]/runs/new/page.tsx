@@ -94,11 +94,8 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
                   href={`/projects/${id}/runs/${r.id}${r.status === "done" ? "/report" : ""}`}
                   className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm hover:bg-muted"
                 >
-                  <span className="font-mono">{r.id}</span>
-                  <span className="flex items-center gap-3">
-                    <span className="text-muted-foreground">{dateTime(r.createdAt)}</span>
-                    <RunStatus status={r.status} />
-                  </span>
+                  <span>Run from {dateTime(r.createdAt)}</span>
+                  <RunStatus status={r.status} />
                 </Link>
               </li>
             ))}

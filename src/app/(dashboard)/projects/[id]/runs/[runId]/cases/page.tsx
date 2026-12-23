@@ -14,18 +14,10 @@ import {
 } from "@/components/ui/table";
 import { getRunScores, listScores } from "@/db/scores";
 import { evalCasePrompts } from "@/db/views";
+import { METHOD_LABEL } from "@/lib/format";
 import { pageDb } from "@/lib/pageData";
 import { runs } from "@/db/schema";
 import { eq } from "drizzle-orm";
-
-const METHOD_LABEL: Record<string, string> = {
-  identical: "identical answer",
-  hard_check: "failed a hard check",
-  label_match: "label compared",
-  exact_match: "exact match",
-  judge: "judge",
-  unsupported: "could not run",
-};
 
 async function Content({
   params,

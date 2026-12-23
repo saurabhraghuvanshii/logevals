@@ -57,7 +57,7 @@ async function Content({
     <>
       <PageHeader
         title="Savings report"
-        description={`Run ${runId} · finished ${dateTime(run.finishedAt)} · prices as of ${run.pricesAsOf.slice(0, 10)}`}
+        description={`Finished ${dateTime(run.finishedAt)} · prices as of ${run.pricesAsOf.slice(0, 10)}`}
         actions={<PrintButton />}
       />
       {run.status !== "done" ? (

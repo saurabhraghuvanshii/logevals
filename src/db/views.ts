@@ -110,7 +110,7 @@ export function getCaseDetail(db: Db, runId: string, scoreId: number) {
     .innerJoin(runs, eq(runs.id, scores.runId))
     .where(and(eq(scores.id, scoreId), eq(scores.runId, runId)))
     .get();
-  return row ?? null;
+  return row ? { ...row, prompt: snippet(lastUserMessage(row.request.messages)) } : null;
 }
 
 export type CaseDetail = NonNullable<ReturnType<typeof getCaseDetail>>;

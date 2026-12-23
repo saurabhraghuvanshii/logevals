@@ -16,7 +16,7 @@ async function Content({ params }: { params: Promise<{ id: string; runId: string
   return (
     <>
       <PageHeader
-        title={`Run ${runId}`}
+        title="Model run"
         description={`Started ${dateTime(status.run.startedAt ?? status.run.createdAt)} · estimated ${usd(status.run.estimateUsd)} · ${status.models.length} models · ${status.run.profile} profile`}
       />
       <RunMonitor projectId={id} initial={initial} />
